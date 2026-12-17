@@ -300,7 +300,16 @@ and the cantons for the open data.
 \appendix
 
 \subsection*{A. Use of AI tools}
-\todo{}
+We used AI assistants (Claude Opus 5.5, GPT-6 Sol, Qwen 3.5 9B) for two purposes.
+\textbf{Debugging:} we gave them error messages and short code excerpts to help locate bugs, for
+example when connecting the DINOv2 features to the Mask2Former pixel decoder or when training ran
+out of GPU memory. \textbf{Learning unfamiliar tools:} we asked for explanations and short usage examples for software
+we had not used before, such as the HuggingFace Mask2Former interface, the Python geospatial
+libraries we used to read the swisstopo WMTS and the LWB polygons, QGIS for annotating the 1946
+tiles, and the DHLAB computing cluster (submitting and monitoring training jobs). We read, adapted and tested every suggestion before using it, and we did
+not keep code we did not understand. The research questions, the design of HistAugment, the
+experiments, the hand-corrected 1946 references and the interpretation of the results are our own
+work. No number, table or figure in this report was produced by an AI tool.
 
 
 \subsection*{B. Additional tables and figures}

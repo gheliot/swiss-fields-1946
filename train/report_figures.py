@@ -39,7 +39,7 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "pdf.fonttype": 42})
 
 
-def colorize(inst, sem=None, seed=0):
+def paint_instances(inst, sem=None, seed=0):
     """Instance map -> RGB, one random colour per instance, hedges (sem == 2) magenta, background black."""
     rng = np.random.default_rng(seed)
     lut = rng.uniform(0.25, 1.0, (int(inst.max()) + 1, 3))
@@ -70,7 +70,7 @@ def fig_data():
     h46 = rasterio.open(d / "hist1946.tif").read(1)
     aug = HistAugment(tone_table(ROOT / "data/tiles", read_index(ROOT, "train").tile_id))
     a1, a2 = (aug(rgb, np.random.default_rng(s)) for s in (1, 2))
-    imgs = [np.moveaxis(rgb, 0, -1), colorize(inst, sem), a1, a2, h46]
+    imgs = [np.moveaxis(rgb, 0, -1), paint_instances(inst, sem), a1, a2, h46]
     fig, ax = plt.subplots(2, 5, figsize=(7.2, 3.3))
     panels(ax[0], imgs, ["(a) modern RGB (2024)", "(b) LWB label instances", "(c) HistAugment #1",
                          "(d) HistAugment #2", "(e) real 1946 (not used)"])
@@ -131,7 +131,7 @@ def fig_gt_all(device):
         tp, fp, fn, _, _ = match_instances(gt, pred)
         f1 = 2 * tp / max(2 * tp + fp + fn, 1)
         ax = axes[i // 2, 3 * (i % 2):3 * (i % 2) + 3]
-        panels(ax, [h, colorize(gt, sem), colorize(pred, seed=1)],
+        panels(ax, [h, paint_instances(gt, sem), paint_instances(pred, seed=1)],
                [f"{tid} ({idx.canton[tid]})", f"reference ({tp + fn} parcels)", f"model, F1 {f1:.2f}"])
         for a in ax:
             a.title.set_fontsize(6)
@@ -206,7 +206,7 @@ def fig_1946(device):
     for i, t in enumerate(GT_TILES):
         gt, sem, _ = read_mask(ROOT / "data/hist1946_gt" / f"{t}_mask.png")
         h = rasterio.open(ROOT / "data/tiles" / t / "hist1946.tif").read(1)
-        imgs = [h, colorize(gt, sem)] + [colorize(preds[r, t], seed=1) for r in runs]
+        imgs = [h, paint_instances(gt, sem)] + [paint_instances(preds[r, t], seed=1) for r in runs]
         titles = ["(a) 1946 image", "(b) hand-corrected reference"] + [f"({'cdef'[k]}) {RUNS[r]}"
                                                                          for k, r in enumerate(runs)]
         panels(axes[i], imgs, titles if i == 0 else [""] * len(imgs))

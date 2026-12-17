@@ -23,7 +23,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--split", default="test", choices=["train", "val", "test"])
-    ap.add_argument("--mode", default="hist_fixed", choices=["hist_fixed", "gray", "rgb"])
+    ap.add_argument("--mode", default="hist_fixed", choices=["hist_fixed", "gray"])
     ap.add_argument("--target", default="own", choices=["own", "fields"])
     ap.add_argument("--subset", help="e.g. train_3000 (default: whole split)")
     ap.add_argument("--limit", type=int)

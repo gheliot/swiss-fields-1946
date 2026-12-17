@@ -9,9 +9,6 @@ Input modes:
   gray       modern BT.601 grey (image_gray.tif)                                              [validation, ablation]
   gray_aug   modern BT.601 grey + random flips/90° rotations, no HistAugment                [training, ablation]
   hist1946   real 1946 image (hist1946.tif) -- for checking results only, never for training
-  rgb_aug    modern RGB as-is (image.tif) + random flips/90° rotations    [training, colorization side experiment]
-  rgb        modern RGB as-is, no augmentation                           [validation]
-  (RGB modes feed the 3 real colour channels instead of 3 identical grey ones.)
 Pixels marked 255 (no data, ~0.01 %) are treated as background: Mask2Former's loss has no ignore region.
 
 Class schemes (class_table()):
@@ -40,7 +37,7 @@ from hist_augment import HistAugment, tone_table  # noqa: E402
 
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
-AUG_MODES = ("hist_aug", "rgb_aug", "gray_aug")   # random input + random flips/rotations (training modes)
+AUG_MODES = ("hist_aug", "gray_aug")   # random input + random flips/rotations (training modes)
 
 def class_table(root, scheme="field_hedge"):
     """-> dict(scheme, names, coarse, field_like, suffix); JSON-serialisable, stored in the checkpoint config."""
@@ -95,8 +92,6 @@ class FieldsDataset(Dataset):
             return rasterio.open(d / "image_gray.tif").read(1)
         if self.mode == "hist1946":
             return rasterio.open(d / "hist1946.tif").read(1)
-        if self.mode in ("rgb", "rgb_aug"):
-            return np.moveaxis(rasterio.open(d / "image.tif").read(), 0, -1)   # HxWx3
         raise ValueError(self.mode)
 
     def instance_classes(self, tid, inst, sem, ids):

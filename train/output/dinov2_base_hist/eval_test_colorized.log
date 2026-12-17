@@ -1,30 +1,0 @@
-Loading weights:   0%|          | 0/782 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 108/782 [00:00<00:00, 1077.95it/s]Loading weights:  37%|███▋      | 289/782 [00:00<00:00, 1501.47it/s]Loading weights:  59%|█████▊    | 459/782 [00:00<00:00, 1590.65it/s]Loading weights:  79%|███████▉  | 619/782 [00:00<00:00, 1230.40it/s]Loading weights:  96%|█████████▌| 752/782 [00:00<00:00, 912.85it/s] Loading weights: 100%|██████████| 782/782 [00:00<00:00, 1064.92it/s]
-[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-small-coco-instance
-Key                    | Status   |                                                                                        
------------------------+----------+----------------------------------------------------------------------------------------
-class_predictor.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
-class_predictor.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([3, 256])
-criterion.empty_weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
-
-Notes:
-- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
-Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 3078.84it/s]
-0
-50
-100
-150
-200
-250
-300
-350
-input       thr target      PQ     F1      P      R   mIoU    TP    FP    FN
-grey        0.5 own     0.3410 0.4433 0.5114 0.3912 0.7692  4658  4451  7249
-grey        0.5 fields  0.3559 0.4618 0.5258 0.4117 0.7707  4618  4164  6598
-grey        0.6 own     0.3427 0.4453 0.5184 0.3902 0.7696  4646  4316  7261
-grey        0.6 fields  0.3579 0.4641 0.5335 0.4107 0.7711  4606  4027  6610
-grey        0.7 own     0.3459 0.4495 0.5289 0.3908 0.7696  4653  4145  7254
-grey        0.7 fields  0.3613 0.4686 0.5442 0.4114 0.7710  4614  3864  6602
-grey        0.8 own     0.3526 0.4581 0.5517 0.3917 0.7696  4664  3790  7243
-grey        0.8 fields  0.3682 0.4777 0.5672 0.4126 0.7708  4628  3531  6588
-colorized   0.5 own     0.3358 0.4384 0.5434 0.3674 0.7660  4375  3676  7532
-colorized   0.5 fields  0.3505 0.4568 0.5570 0.3871 0.7672  4342  3453  6874

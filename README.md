@@ -21,7 +21,7 @@ the frozen DINOv2 / Mask2Former weights from the HuggingFace Hub.
 | `config.yaml`, `label_mapping.yaml`, `lnf8_mapping.yaml` | dataset configuration and LWB code -> class mappings |
 | `scripts/01-10_*.py` | dataset pipeline: download labels/imagery/1946 tiles, sample, rasterize, split (all automatic) |
 | `scripts/hist_augment.py`, `hist_stats.py` | HistAugment (1946-style augmentation) and its calibration statistics |
-| `scripts/11_*.py`, `12_*.py` | brightness check and DDColor colorization side experiments |
+| `scripts/11_*.py` | brightness check of HistAugment against 1946 |
 | `train/model.py` | frozen DINOv2 + adapter + Mask2Former (HuggingFace) |
 | `train/fields_data.py`, `fields_post.py` | dataset / input modes, post-processing, metrics (F1, PQ, field IoU) |
 | `train/train_instance.py` | training loop (+ curriculum sampler); `difficulty.py` curriculum scores |
@@ -60,7 +60,6 @@ HuggingFace Hub on first use. One GPU with >= 12 GB is enough (we used Quadro RT
    | 8 land-use classes | `RUN=lnf8 EXTRA="class_scheme=lnf8" bash run_train.sh` |
    | curriculum (metadata) | `python difficulty.py` then `RUN=cur_meta EXTRA="curriculum=difficulty curriculum_score=difficulty epochs=15" bash run_train.sh` |
    | curriculum (error) | `python eval_split.py --ckpt output/dinov2_base_hist/best.pt --split train --subset train_3000 --per-tile`, `python difficulty.py --add-error output/dinov2_base_hist/eval_train_hist_fixed_tiles.csv`, then `RUN=cur_error EXTRA="curriculum=difficulty curriculum_score=baseline_error epochs=15" bash run_train.sh` |
-   | RGB model (colour side experiment) | `bash run_rgb.sh` then `bash run_rgb_eval.sh` |
 
    Hyper-parameters are the defaults in `train/train_instance.py` (`DEFAULTS`) and are stored in every
    `output/<run>/config.json`. Model selection: epoch with the best validation F1. The four post-processing
@@ -72,7 +71,7 @@ HuggingFace Hub on first use. One GPU with >= 12 GB is enough (we used Quadro RT
    (PQ/F1 vs IoU threshold, caches per-tile IoU matrices), `python report_stats.py --runs gray dinov2_base_hist seed1 lnf8 cur_meta cur_error` (Table II with paired bootstrap
    CIs -> `output/report_stats.csv`), `python image_stats.py` (~5 min on 24 CPU workers, -> `output/image_stats.csv`), `python tune_postproc.py`, then
    `python report_figures.py` (-> `Final_Report/figures/`),
-   `python eval_test_colorized.py` (inference-time colorization and score-threshold check), `python compare_runs.py`.
+   `python compare_runs.py`.
 
 Pre-trained weights of the final model: `checkpoints/dinov2_base_hist_best.pt` (trainable weights only; load with
 `train_instance.load_model`). Example: `python eval_1946.py --ckpt ../checkpoints/dinov2_base_hist_best.pt`.
@@ -80,8 +79,7 @@ Pre-trained weights of the final model: `checkpoints/dinov2_base_hist_best.pt` (
 ## External code, models and data
 
 HuggingFace `transformers` (Mask2Former implementation), DINOv2 (Oquab et al., 2023, `facebook/dinov2-base`),
-Mask2Former (Cheng et al., 2022, COCO-instance Swin-S checkpoint), DDColor (Kang et al., 2023,
-`git clone https://github.com/piddnad/DDColor external/DDColor`, colorization side experiment only); data from swisstopo and the cantons (see "Data sources").
+Mask2Former (Cheng et al., 2022, COCO-instance Swin-S checkpoint); data from swisstopo and the cantons (see "Data sources").
 
 # Dataset pipeline (details)
 

@@ -45,7 +45,7 @@ Row 2 tells you how good the model is where we know the answer; row 1 is the act
 """
 
 
-def colorize(inst, seed=0):
+def paint_instances(inst, seed=0):
     pal = np.random.default_rng(seed).integers(40, 255, (int(inst.max()) + 1, 3)).astype(np.uint8)
     pal[0] = 0
     return pal[inst]
@@ -115,7 +115,7 @@ def main():
         gt_info = [dict(id=int(k), class_id=int(sem[gt == k][0]) - 1) for k in np.unique(gt) if k > 0]
 
         s = h.shape[0]
-        panels = [[np.stack([h] * 3, -1), overlay(h, p46, i46), colorize(p46)],
+        panels = [[np.stack([h] * 3, -1), overlay(h, p46, i46), paint_instances(p46)],
                   [np.stack([g] * 3, -1), overlay(g, pm, im), overlay(g, gt, gt_info)]]
         titles = [["1946 input", f"1946 prediction ({len(i46)} parcels)", "1946 predicted instances"],
                   ["today (grey)", f"today prediction ({len(im)} parcels)", f"2025 reference parcels ({len(gt_info)})"]]

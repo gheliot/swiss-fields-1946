@@ -14,10 +14,6 @@ data/tiles/
 # data/hist1946_previews/
 # data/pilot_previews/
 
-# Third-party code (clone it, see README) and large caches
-external/
-data/colorized_test/
-
 # Course material / internal notebook, not part of the code submission
 Final_Report/Building thread.pdf
 Final_Report/project2_description*.pdf
