@@ -1,0 +1,18 @@
+{
+  "f1": 0.4543143412591596,
+  "precision": 0.5387161603026362,
+  "recall": 0.39277710739527666,
+  "matched_iou": 0.7683327905000172,
+  "field_iou": 0.6394407572299873,
+  "tp": 4557,
+  "fp": 3902,
+  "fn": 7045,
+  "class_acc": 0.815229317533465,
+  "ckpt": "output/lnf8/best.pt",
+  "epoch": 22,
+  "split": "test",
+  "mode": "hist_fixed",
+  "target": "own",
+  "subset": null,
+  "n_tiles": 389
+}

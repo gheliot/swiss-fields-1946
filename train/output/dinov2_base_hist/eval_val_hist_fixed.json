@@ -1,0 +1,18 @@
+{
+  "f1": 0.47195933380171096,
+  "precision": 0.5568015602145295,
+  "recall": 0.40955386601635346,
+  "matched_iou": 0.7786331965021186,
+  "field_iou": 0.713745156310174,
+  "tp": 5710,
+  "fp": 4545,
+  "fn": 8232,
+  "class_acc": 0.9984238178633975,
+  "ckpt": "output/dinov2_base_hist/best.pt",
+  "epoch": 20,
+  "split": "val",
+  "mode": "hist_fixed",
+  "target": "own",
+  "subset": null,
+  "n_tiles": 415
+}

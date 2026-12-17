@@ -1,0 +1,84 @@
+# Single config for the swiss-fields dataset pipeline.
+# All coordinates in EPSG:2056 (LV95). Paths are relative to this file's directory.
+
+crs: "EPSG:2056"
+
+paths:
+  raw_labels: data/raw/labels          # per-canton GeoPackages (zipped + extracted)
+  boundaries: data/raw/cantons.gpkg    # dissolved swissBOUNDARIES3D canton polygons
+  candidates: data/candidates.gpkg     # all grid tiles passing the field threshold
+  sampled: data/sampled_tiles.csv      # sampled tiles, in round-robin (spread) order
+  imagery_cache: data/raw/imagery_items.json   # cached STAC item lookups per 1 km cell
+  tiles: data/tiles                    # data/tiles/{tile_id}/{image,instance,semantic,boundary}.tif
+  previews: data/pilot_previews
+  index_gpkg: data/index.gpkg
+  index_csv: data/index.csv
+  summary: data/summary.md
+  logs: data/logs
+  label_mapping: label_mapping.yaml
+
+labels:
+  stac_items: https://geodienste.ch/stac/collections/lwb_nutzungsflaechen/items?limit=100
+  asset_key: geopackage_zip
+  # cantons to download; "all" = every canton listed in the STAC collection.
+  # VD, NE, NW, OW, TI are listed but need approval (HTTP 401) -> logged as failed.
+  download_cantons: all
+
+boundaries:
+  collection: ch.swisstopo.swissboundaries3d
+  item: swissboundaries3d_2026-01
+  canton_number_field: kantonsnummer
+
+imagery:
+  stac_api: https://data.geo.admin.ch/api/stac/v1
+  collection: ch.swisstopo.swissimage-dop10
+  asset_gsd: 0.1                       # use the 10 cm COG asset ...
+  overview_level: 0                    # ... but read its internal 0.2 m overview over HTTP (no full download);
+  overview_res_m: 0.2                  # 5x5 block mean -> 1 m. Checked: MAE ~1.2-1.5 DN vs exact 10x10 mean of 10 cm.
+  item_size_m: 1000
+  preferred_year: closest_to_label     # pick, per tile, the flight year closest to the label year
+  max_workers: 4                       # parallel tiles (each tile reads 1-4 COGs)
+
+hist1946:
+  # SWISSIMAGE HIST 1946, swisstopo WMTS (no file download / STAC for this product). Level 25 = 1 m/px.
+  url: https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage-product_1946/default/1946/2056/25/{col}/{row}.jpeg
+  origin: [2420000, 1350000]           # top-left of the 2056_25 tile matrix set
+  tile_px: 256
+
+tiling:
+  # Swiss Plateau cantons with freely available labels (VD not available, replaced by AG + LU).
+  train_cantons: [FR, BE, ZH, AG, LU]
+  tile_size_px: 512
+  resolution_m: 1.0                    # 512 px * 1 m = 512 m tiles
+  grid_origin: [2480000, 1070000]      # tile corners at origin + k*512 m (round LV95 coordinates)
+  screen_res_m: 8                      # coarse raster used to compute field fraction per candidate tile
+  min_field_fraction: 0.5              # keep tiles with >= 50 % `field` area
+  min_labelled_fraction: 0.95          # drop tiles with > 5 % area outside labelled cantons (255)
+  low_field:                           # "negative" tiles: towns, villages, forest edges inside farmland
+    fraction: 0.12                     # share of sampled tiles (and of every nested subset)
+    neighbourhood_tiles: 5             # 5x5 tiles = 2.5 km window around the tile ...
+    min_neighbourhood_field_fraction: 0.25   # ... must be >= 25 % field (excludes open lake, high Alps)
+  sample_cell_km: 10                   # round-robin sampling over 10 km cells -> spread, not clustered
+  max_tiles_total: 4000
+  seed: 0
+
+pilot:
+  canton: FR
+  n_tiles: 20
+
+split:
+  block_km: 10                         # spatial block size for train/val/test assignment
+  fractions: {train: 0.8, val: 0.1, test: 0.1}
+  holdout_canton: null                 # e.g. ZH -> all ZH tiles go to test, others split by blocks
+  drop_border_train_tiles: true        # train tiles touching a val/test tile -> split "buffer" (unused)
+  seed: 0
+
+subsets:
+  sizes: [500, 1500, 3000]             # nested train subsets
+  seed: 0
+
+download:
+  max_workers: 4
+  retries: 5
+  backoff_s: 2.0
+  timeout_s: 120

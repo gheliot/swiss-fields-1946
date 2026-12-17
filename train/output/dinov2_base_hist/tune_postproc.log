@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/782 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 286/782 [00:00<00:00, 2856.28it/s]Loading weights:  73%|███████▎  | 572/782 [00:00<00:00, 2607.85it/s]Loading weights: 100%|██████████| 782/782 [00:00<00:00, 2522.85it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-small-coco-instance
+Key                    | Status   |                                                                                        
+-----------------------+----------+----------------------------------------------------------------------------------------
+class_predictor.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+criterion.empty_weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+class_predictor.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([3, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  94%|█████████▎| 209/223 [00:00<00:00, 2058.22it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2087.99it/s]
+val: default PQ 0.3800, best PQ 0.4013 with {'score_thr': 0.9, 'mask_thr': 0.5, 'overlap_keep': 0.6, 'min_area': 200}
+best 10 on val:
+ score_thr  mask_thr  overlap_keep  min_area     pq     f1  precision  recall     sq
+       0.9       0.5           0.6       200 0.4013 0.5143     0.6515  0.4249 0.7803
+       0.9       0.5           0.6       100 0.4011 0.5145     0.6482  0.4265 0.7797
+       0.9       0.5           0.6        50 0.4010 0.5145     0.6470  0.4270 0.7795
+       0.9       0.5           0.7       200 0.4010 0.5132     0.6559  0.4216 0.7814
+       0.9       0.5           0.6        10 0.4009 0.5143     0.6467  0.4270 0.7795
+       0.9       0.5           0.7       100 0.4009 0.5135     0.6526  0.4232 0.7808
+       0.9       0.5           0.7        50 0.4008 0.5134     0.6515  0.4236 0.7807
+       0.9       0.4           0.6       200 0.4007 0.5134     0.6511  0.4237 0.7806
+       0.9       0.5           0.7        10 0.4007 0.5133     0.6511  0.4236 0.7807
+       0.9       0.5           0.5       200 0.4005 0.5136     0.6470  0.4258 0.7799
+val PQ vs score_thr: 0.3: 0.3764, 0.4: 0.3782, 0.5: 0.3800, 0.6: 0.3821, 0.7: 0.3847, 0.8: 0.3896, 0.9: 0.3984, 0.95: 0.3767, 0.98: 0.2905
+val PQ vs mask_thr: 0.3: 0.3720, 0.4: 0.3781, 0.5: 0.3800, 0.6: 0.3795, 0.7: 0.3753
+val PQ vs overlap_keep: 0.5: 0.3663, 0.6: 0.3743, 0.7: 0.3792, 0.8: 0.3800, 0.9: 0.3628
+val PQ vs min_area: 10: 0.3800, 50: 0.3801, 100: 0.3804, 200: 0.3812, 400: 0.3804
+test: PQ default 0.3559 -> selected 0.3752  dPQ +0.0193 [+0.0151, +0.0236]
+1946: PQ default 0.3487 -> selected 0.3638  dPQ +0.0151 [+0.0036, +0.0312]

@@ -1,0 +1,2 @@
+2026-10-26 13:36:21,125 INFO layer tlm_kantonsgebiet columns ['uuid', 'datum_aenderung', 'datum_erstellung', 'erstellung_jahr', 'erstellung_monat', 'grund_aenderung', 'herkunft', 'herkunft_jahr', 'herkunft_monat', 'revision_jahr', 'revision_monat', 'revision_qualitaet', 'objektart', 'kantonsnummer', 'see_flaeche', 'kantonsflaeche', 'name', 'icc', 'einwohnerzahl', 'geometry']
+2026-10-26 13:36:21,834 INFO wrote /rcp-scratch/students/gheliot/swiss-fields/data/raw/cantons.gpkg (26 cantons)

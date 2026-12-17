@@ -1,0 +1,369 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{capt-of}   % \captionof, for the figure under the title
+
+% ---- numbers of the grey-only ablation (filled from train/output/report_stats.csv) ----
+\newcommand{\gValPQ}{.411}
+\newcommand{\gTestPQ}{.320}
+\newcommand{\gTestD}{$-$.036 [$-$.044, $-$.027]}
+\newcommand{\gTestF}{.416}
+\newcommand{\gTestP}{.587}
+\newcommand{\gTestR}{.322}
+\newcommand{\gHPQ}{.293}
+\newcommand{\gHD}{$-$.055 [$-$.098, $-$.021]}
+\newcommand{\gHF}{.398}
+\newcommand{\gHP}{.428}
+\newcommand{\gHR}{.372}
+\newcommand{\gGreyPQ}{0.403}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+\title{Reading the 1946 Swiss Landscape: Transferring Field-Parcel Instance Segmentation from Modern Orthophotos to Historical Aerial Imagery}
+
+\author{
+  Gaspard Héliot, Philipp Glaser, Sacha Heizmann\\
+  \textit{gaspard.heliot@epfl.ch, philipp.glaser@epfl.ch, sacha.heizmann@epfl.ch}\\
+  \textit{EPFL CS-433 Machine Learning, ML4Science project hosted by the DHLAB, supervised by Rémi Petitpierre \& Ziyi Liu}
+}
+
+% Figure under the title. IEEEtran locks \IEEEaftertitletext out in conference mode but keeps a saved copy.
+\makeatletter
+\let\IEEEaftertitletext\@IEEESAVECMDIEEEaftertitletext
+\makeatother
+\IEEEaftertitletext{%
+  \vspace{-0.5\baselineskip}%
+  \noindent\begin{minipage}{\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_1946.pdf}
+  \captionof{figure}{Field-parcel instance segmentation of the 1946 Swiss aerial mosaic by a model trained only on
+  modern orthophotos and modern labels. (a) A 1946 test tile (AG) never seen during training, with the long,
+  narrow strip fields typical of the time before land consolidation. (b) Our hand-corrected reference (one colour
+  per parcel; colours are arbitrary). (c) The same model trained on plain greyscale leaves many strips empty (42
+  of 71 reference parcels missed, F1 0.49). (d) Trained with our 1946-style augmentation, HistAugment, it finds
+  more of them (34 missed, F1 0.54), but still merges or splits some strips and misses parcels whose boundaries
+  are only faint tone changes.}
+  \label{fig:1946}
+  \end{minipage}%
+  \vspace{0.8\baselineskip}}
+
+\maketitle
+
+\begin{abstract}
+To study how the parcel pattern of the 1940s shaped later urban growth in Switzerland, our host lab needs
+parcel-level maps of the 1946 black-and-white aerial mosaic, for which no labels exist. We pair 4\,000 modern 1\,m
+orthophoto tiles with the farmers' declared parcels (LWB) and train a frozen DINOv2 + Mask2Former
+instance-segmentation model on modern imagery only. The key component, \emph{HistAugment}, is an augmentation
+calibrated on paired 1946/modern tiles that turns modern colour images into random 1946-looking greyscale images.
+Compared to plain-greyscale training, it raises panoptic quality (PQ) from 0.320 to 0.356 on 1946-style test tiles
+and from 0.293 to 0.349 on 10 hand-corrected real 1946 tiles (both significant); post-processing tuned on
+validation data brings the 1946 PQ to 0.364. Eight land-use classes and two curriculum-learning schedules do not
+help: they lose 0.007--0.009 test PQ, three to five times the difference between two training seeds.
+\end{abstract}
+
+\section{Introduction}
+Field parcels are the basic unit of the rural landscape: their size and shape record land consolidation and
+inheritance practices. Our host lab studies how the post-war field pattern of the Swiss Plateau constrained urban
+growth, which requires a map of individual parcels in 1946. The only source is an aerial mosaic (SWISSIMAGE HIST
+1946~\cite{swissimage}): 1\,m/pixel, black and white, grainy and unevenly exposed. Digitising parcels by hand at
+scale is infeasible, and no 1946 labels exist.
+
+Labels do exist for \emph{today}: farms receiving direct payments declare their parcels, which the cantons publish
+(LWB Nutzungsfl\"achen~\cite{lwb}). We therefore train on modern imagery with modern labels and apply the model to
+1946 (Fig.~\ref{fig:1946}). The core problem is the \textbf{domain gap} between the training images (modern, colour,
+clean) and the target images (1946, grey, grainy, brighter, with lifted blacks). Deep networks are known to struggle
+on historical aerial images~\cite{ratajczak2019historical}, and field delineation is usually studied on recent
+satellite data~\cite{waldner2020deep}. Closest to our setting, Huber et al.~\cite{huber2025historical} mapped
+habitats from the same 1946 mosaic with object-based random forests trained on hand-labelled 1946 samples; hedges,
+tree rows and other small structures were among the hardest classes. We avoid 1946 training labels altogether and
+target individual parcels.
+
+\textbf{Contributions.} (i) A reproducible 4\,000-tile instance-segmentation dataset with spatially blocked splits.
+(ii) HistAugment, an augmentation calibrated on paired 1946/modern tiles. (iii) The first evaluation set of real
+1946 parcels (10 hand-corrected tiles). (iv) Controlled comparisons against plain-greyscale training and two further
+ideas, with paired bootstrap confidence intervals and a second training seed.
+
+\section{Data and exploratory analysis}\label{sec:data}
+\textbf{Labels.} Cadastral plots follow \emph{ownership}, not cultivation, and often do not match the visible
+parcels; the LWB land-use polygons describe \emph{cultivated} units and match the image far better. LWB data is
+freely downloadable for 21 cantons; we use the five Plateau cantons FR, BE, ZH, AG and LU. LWB codes are mapped to
+\emph{field} (arable land, meadows, pastures, litter meadows) and \emph{hedge}; everything else (vineyards, orchards,
+forest, buildings, roads) is background. Each polygon is one instance.
+
+\textbf{Tiles and splits.} We cut a fixed 512\,m grid (512$\times$512\,px at 1\,m) and read modern SWISSIMAGE
+(flight years 2021--2025) from its 0.2\,m overview, averaged to 1\,m. \emph{Field} tiles have $\geq$50\,\% field
+area; 12\,\% are \emph{low-field} tiles ($<$50\,\% field, but $\geq$25\,\% over the surrounding 2.5\,km) that teach
+the model to leave towns and forest edges empty. Neighbouring tiles are correlated, so whole 10\,km blocks go to
+train/val/test (80/10/10), and the 51 train tiles touching a val/test tile are moved to an unused buffer: 3\,145 /
+415 / 389 tiles with about 31 parcels each; we train on a nested 3\,000-tile subset (Appendix,
+Table~\ref{tab:data}).
+
+\textbf{Label noise.} Labels are declared management units, not visible edges: adjacent parcels with the same crop
+can be invisible, one parcel can hold several crops, crops rotate between the 2025 labels and the 2023--2024 images,
+and undeclared farmland has no polygon. This caps the scores any model can reach.
+
+\textbf{1946 imagery.} The swisstopo 1946 WMTS shares our 1\,m grid, so each tile has an exact 1946 twin (residual
+offset 4--8\,m). Over all 4\,000 pairs, radial power spectra show that 1946 is \emph{not} blurrier at 1\,m. It has
+stronger, spatially correlated grain (median Immerkaer noise $\sigma$ 6.6 vs.\ 4.5 grey levels), is brighter (median
+grey level 141 vs.\ 100) and has lifted blacks (median p1/p99 61/217 vs.\ 22/179 for modern greyscale; Appendix,
+Fig.~\ref{fig:stats}). At 1\,m, a parcel boundary is a tone change a few pixels wide, partly hidden by grain in 1946
+(Fig.~\ref{fig:data}, bottom). 1946 pixels are \textbf{never used for training}; only the per-tile (p1, p99) table
+of train-split locations enters HistAugment.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_data.pdf}
+\caption{One training tile (BE). \textbf{Top: how a training example is made.} (a) Modern orthophoto. (b) 2025 LWB
+parcels, the instance labels (hedges magenta). (c, d) Two random HistAugment versions of (a), the actual training
+inputs. (e) Real 1946 photo of the same place, never used for training; the landscape has changed (more, narrower
+parcels). \textbf{Bottom: the yellow 128$\times$128\,m box at native resolution} (1\,px = 1\,m), where roads and some
+field edges exist in both years. Boundaries are tone changes a few pixels wide, which 1946 grain makes harder to see.}
+\label{fig:data}
+\end{figure*}
+
+\section{Method}\label{sec:method}
+\textbf{Model.} Mask2Former~\cite{cheng2022mask2former} (HuggingFace~\cite{wolf2020transformers}, COCO-instance
+Swin-S initialisation, 100 queries, class head re-initialised for field, hedge and no-object) with its encoder
+replaced by a \emph{frozen} DINOv2 ViT-B/14~\cite{oquab2024dinov2}. Tiles are resized to 518\,px; patch tokens of
+layers 3, 6, 9 and 12 are projected by 1$\times$1 convolutions to the 96/192/384/768 channels of the pixel decoder.
+21.0\,M of 107.6\,M parameters are trained, and a run fits in 12\,GB.
+
+\textbf{HistAugment} converts each training tile on the fly into a random 1946-like grey image, each step answering a
+measured difference: (1) grey conversion with Dirichlet-random channel weights around BT.601 luma (the film's
+spectral response is unknown); (2) linear mapping of the image's p1/p99 onto those of a random real 1946 tile from
+a train-split location, then a gamma $\sim U(0.8, 1.25)$; (3) a smooth multiplicative exposure field (amplitude
+$\leq$0.12); (4) with probability 0.3, Gaussian blur ($\sigma \leq 0.8$\,px); (5) correlated grain (std $\sim U(5,
+13)$ grey levels, smoothed with $\sigma \sim U(0.3, 0.8)$\,px); (6) JPEG re-compression (quality 85--96); plus random
+$90^\circ$ rotations and flips. On 300 tile pairs, it reduces the log-spectrum RMSE to the 1946 twin from 0.236
+(plain grey) to 0.086. Over all 4\,000 tiles, its median noise (7.0 vs.\ 6.6) and p1/p99 (57/220 vs.\ 61/217) match
+1946, and the Kolmogorov--Smirnov distance between the per-tile statistics of HistAugment and 1946 is 0.07--0.18,
+against 0.50--0.86 for plain grey (Fig.~\ref{fig:stats}). It is a form of domain
+randomisation~\cite{tobin2017domain}: it covers the 1946 variability rather than predicting \emph{the} 1946 version
+of a tile.
+
+\textbf{Training.} AdamW (learning rate $10^{-4}$, weight decay 0.05), batch 8, 30 epochs, 200 warm-up steps then
+polynomial decay, gradient clipping at 1.0, standard Mask2Former loss (class/mask/dice weights 2/5/5, no-object
+0.1). These are the usual Mask2Former fine-tuning values; at 3.5\,GPU-hours per run, we spent our compute on
+controlled comparisons rather than searching them. Each epoch is scored on val with a fixed, tile-seeded
+HistAugment, and the best-F1 checkpoint is kept.
+
+\textbf{Post-processing} keeps queries with class score $>s$, gives each pixel to the kept query maximising score
+$\times$ mask probability if that probability is $>m$, and drops instances that keep less than a share $k$ of their
+own mask or have fewer than $a$ pixels. All comparisons use $(s, m, k, a) = (0.5, 0.5, 0.8, 10)$. For the final
+model we grid-searched them on val over 1\,125 settings ($s \in \{0.3, \dots, 0.9, 0.95, 0.98\}$, $m \in \{0.3,
+\dots, 0.7\}$, $k \in \{0.5, \dots, 0.9\}$, $a \in \{10, 50, 100, 200, 400\}$).
+
+\textbf{Metrics and evaluation.} A prediction is a true positive if its IoU with a reference instance is $>0.5$
+(matches are then unique). We report instance F1 (= recognition quality RQ), precision P, recall R, the mean matched
+IoU (segmentation quality SQ) and the panoptic quality $\mathrm{PQ} = \mathrm{SQ} \times
+\mathrm{RQ}$~\cite{kirillov2019panoptic}, pooled over tiles, on a field-only target (hedges removed) shared by all
+variants. \textbf{Test} = the 389 test tiles passed through the fixed HistAugment: 1946-like images with exact
+labels. \textbf{1946} = 10 fresh test tiles (BE 6, AG 2, FR 1, ZH 1; 304 parcels; Appendix, Fig.~\ref{fig:gtall})
+whose parcels \emph{visible in 1946} we drew in QGIS, starting from the baseline's prediction, with doubtful areas
+marked ``uncertain'' and excluded. At 3.5\,h per run, and with a spatially blocked test set, we use no $k$-fold
+cross-validation; 95\,\% confidence intervals of the PQ \emph{difference} between two models come from a paired
+bootstrap over test tiles (5\,000 resamples)~\cite{efron1993bootstrap}. These capture the choice of tiles, not
+training randomness, so we also retrained the final model with a second seed.
+
+\textbf{Variants.} \emph{(a) Grey only} (ablation): plain BT.601 grey with flips/rotations, no HistAugment,
+selected on plain-grey val. \emph{(b) 8 land-use classes} (arable incl.\ temporary meadows, permanent meadows,
+pastures, vineyards, orchards, other perennials, greenhouses, litter meadows), suggested by our supervisor in the
+hope that finer supervision separates neighbouring parcels with different uses; a query's score is the summed
+probability of the field-like classes. \emph{(c) Curriculum learning}~\cite{bengio2009curriculum}: epoch $e$ samples
+only the easiest $\min(1, 0.3 + 0.7\,e/12)$ share of train tiles, for 15 epochs; difficulty is either a
+\emph{metadata} score (mean percentile rank of the number of parcels and of the shares of small and of thin
+parcels) or the baseline's per-tile \emph{error} $1 - \mathrm{F1}$.
+
+\section{Results}\label{sec:results}
+
+\begin{table*}[t]
+\centering\small
+\caption{Main results (IoU threshold 0.5, field-only target). Every row is compared with the final model (bold),
+never with the row above: each other row changes exactly one thing in the final recipe. $\Delta$PQ = PQ of the row
+$-$ PQ of the final model, with a 95\,\% paired tile-bootstrap CI; an interval that excludes 0 is a significant
+difference. $\uparrow$: higher is better. $^\dagger$val of the grey-only model is plain grey (its own domain); all other val and all test columns
+use the fixed HistAugment input. $^\ddagger$selected on val (field-only val PQ 0.380 $\to$ 0.401).}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lc|cccccc|cccc@{}}
+\toprule
+& val & \multicolumn{6}{c|}{test, 1946-style input (389 tiles)} & \multicolumn{4}{c}{real 1946, hand-corrected (10 tiles)}\\
+model & PQ$\uparrow$ & PQ$\uparrow$ & $\Delta$PQ [95\,\% CI] & F1 & P & R & SQ & PQ$\uparrow$ & $\Delta$PQ [95\,\% CI] & F1 & P / R\\
+\midrule
+\textbf{final model (HistAugment)} & .368 & \textbf{.356} & -- & \textbf{.462} & .526 & .412 & .771 & \textbf{.349} & -- & \textbf{.470} & .437 / .510\\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Final model: retrained with another seed (run-to-run noise), or post-processing tuned on val}}\\
+second training seed & .366 & .354 & $-$.002 [$-$.006, +.002] & .461 & .520 & .414 & .768 & .336 & $-$.013 [$-$.035, +.012] & .457 & .416 / .507\\
+tuned $(s,m,k,a)$ & --$^\ddagger$ & .375 & +.019 [+.015, +.024] & .484 & .625 & .395 & .776 & .364 & +.015 [+.004, +.031] & .494 & .458 / .536\\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Ablation: final model without HistAugment}}\\
+grey only (plain grey input) & \gValPQ$^\dagger$ & \gTestPQ & \gTestD & \gTestF & \gTestP & \gTestR & .771 & \gHPQ & \gHD & \gHF & \gHP{} / \gHR\\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Variants: final model with one change each}}\\
+8 land-use classes & .368 & .349 & $-$.007 [$-$.011, $-$.003] & .454 & .533 & .395 & .769 & .343 & $-$.006 [$-$.065, .028] & .459 & .428 / .495\\
+curriculum (metadata), 15 ep. & .362 & .348 & $-$.008 [$-$.012, $-$.004] & .454 & .558 & .383 & .766 & .314 & $-$.035 [$-$.076, .007] & .423 & .455 / .395\\
+curriculum (error), 15 ep. & .360 & .347 & $-$.009 [$-$.013, $-$.005] & .450 & .502 & .408 & .770 & .328 & $-$.021 [$-$.072, .014] & .445 & .403 / .497\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Does HistAugment help?} Yes; it is the largest effect we measured. Without it, the model loses 0.036 PQ on
+test and 0.055 PQ on 1946 (Table~\ref{tab:main}), both significant even with 10 tiles. Precision stays high (0.59 on
+test) but recall collapses (0.32 vs.\ 0.41): under 1946-like grain and tones, many parcels are no longer found
+(Fig.~\ref{fig:1946}). The grey-only model is not weaker as such: on its \emph{own} plain-grey test it reaches PQ
+\gGreyPQ. The gap is the domain shift, and HistAugment closes most of it.
+
+\textbf{Fitting diagnosis.} The final model scores about the same on training and unseen tiles: F1 0.453 on all
+3\,000 training tiles, 0.472 on val and 0.443 on test (own target; field pixel IoU 0.688 / 0.714 / 0.667). F1 on a
+400-tile train probe stays \emph{below} val F1 throughout training, and val reaches a plateau after about 20 epochs
+(Appendix, Fig.~\ref{fig:curves}). The model \emph{underfits}; the limit is label noise rather than capacity, since
+a boundary invisible in the image cannot be learned. We therefore added no regularisation and tried better
+supervision or data ordering instead.
+
+\textbf{Run-to-run noise.} A second seed of the final model differs by only $-0.002$ test PQ ([$-0.006$, +0.002])
+and $-0.013$ on 1946 (not significant), small compared with the HistAugment effect.
+
+\textbf{Land-use classes and curricula do not help.} All three variants lose 0.007--0.009 test PQ, with intervals
+excluding zero. This is three to five times the seed difference, so unlikely to be pure training noise; with one
+run per variant, we only claim that they do not help. With 8 classes, the model must also separate classes that are
+hard to see in grey (temporary vs.\ permanent meadow): its class accuracy on matched parcels is 81.5\,\%, and its
+field-pixel IoU drops from 0.667 to 0.639. The metadata difficulty barely predicts what the model finds hard
+(Spearman $\rho = -0.12$ with the baseline's per-tile F1), and both curricula see the hard tiles for fewer epochs.
+On 1946 the ranking is the same, but 10 tiles give intervals about 0.1 PQ wide.
+
+\textbf{Error sources.} On test, recall is the weak point (0.41 vs.\ precision 0.53); on 1946, the model predicts
+more parcels than the reference (P 0.44 $<$ R 0.51) because it splits narrow 1946 fields. Raising the IoU threshold
+from 0.4 to 0.8 lowers test F1 from 0.53 to 0.22 for every model without changing their ranking (Appendix,
+Fig.~\ref{fig:iou}): boundary placement is a main source of error.
+
+\textbf{Tuned post-processing.} The best val setting, $(s, m, k, a) = (0.9, 0.5, 0.6, 200)$, lies inside the grid
+and raises val PQ from 0.380 to 0.401, mostly through precision (0.57 $\to$ 0.65). The score threshold matters most
+(val PQ 0.376 at $s = 0.3$, 0.398 at 0.9, 0.291 at 0.98); the other three change val PQ by at most 0.017. On
+held-out data it raises test PQ to 0.375 (+0.019 [+0.015, +0.024]) and 1946 PQ to 0.364 (+0.015 [+0.004,
++0.031]); these are our final numbers.
+
+\section{Discussion and limitations}\label{sec:discussion}
+The 1946 reference was corrected \emph{from the final model's prediction}, which biases it toward that model and
+favours it over the ablation and the variants; the unbiased test setting (exact labels, 1946-style input) is our
+main evidence. 1946 and test PQ are similar (0.349 vs.\ 0.356), but the 1946 estimate is uncertain (95\,\% CI
+[0.28, 0.41]). One extra seed gives a single estimate of run-to-run noise, and all cantons are on the Plateau, so
+performance in alpine or western cantons is unknown. Next steps: annotate more 1946 tiles \emph{from scratch},
+refine boundaries (most remaining error is localisation), and try backbones pretrained on remote-sensing data.
+
+\section{Conclusion}
+We transfer a field-parcel instance-segmentation model from modern orthophotos to the 1946 Swiss aerial mosaic
+without any 1946 labels. A calibrated augmentation that reproduces the tones, grain and exposure of 1946 film is the
+component that matters; finer land-use classes and curriculum learning do not improve on it. With tuned
+post-processing, the test PQ is 0.375 and the estimated 1946 PQ 0.364: useful for aggregate studies of field
+patterns, not yet a parcel-exact map.
+
+\section*{Ethical risks}
+\textbf{Risk.} The main risk is that the model's 1946 parcel maps are used as if they were a historical record.
+Researchers, planners or the public could then draw wrong conclusions about the 1946 landscape: for example, field
+sizes or the degree of land consolidation before the post-war period, which are central inputs to the urban-growth
+study. Indirect stakeholders are the farming communities whose history is described, and anyone relying on studies
+built on these maps. The negative impact is a distorted historical narrative and possibly misguided
+planning arguments. We judge the \emph{likelihood} as high, because the maps look convincing and errors are hard to
+see without expertise. The \emph{severity} is moderate: errors affect scientific conclusions, not individuals
+directly.
+
+\textbf{Evaluation.} We measured the risk instead of assuming it away. On the hand-corrected 1946 tiles,
+precision is 0.44, so more than half of the predicted parcels do not match a real 1946 parcel at IoU 0.5. The model
+over-splits narrow 1946 fields, which systematically shifts parcel-size distributions toward smaller fields. The 95\,\%
+interval of the 1946 PQ is [0.28, 0.41], and the reference itself is biased toward the model (Section~\ref{sec:discussion}). The 1946
+mosaic is also offset by 4--8\,m from modern maps.
+
+\textbf{Mitigation.} Because of this assessment, (i) we created a 1946 evaluation set instead of reporting only modern
+scores, with an ``uncertain'' label so that annotators do not guess; (ii) we report confidence intervals and all
+caveats with the results; (iii) we release the reference masks, per-tile metrics and georeferenced predictions, so
+that users can check any region themselves; (iv) we recommend using the outputs only for aggregate statistics with
+uncertainty estimates, not as a parcel-exact map. The main barrier to further mitigation is the lack of 1946 ground
+truth at scale: every reference tile must be drawn by hand. We used the Digital Ethics
+Canvas~\cite{hardebolle2023canvas} to structure this analysis; the other risks we considered (privacy of the
+farmer-declared parcels, environmental cost: about 35 GPU-hours in total) were judged minor, because we only use
+geometry and class codes of openly published data.
+
+\section*{Acknowledgements}
+We thank R\'emi Petitpierre and Ziyi Liu, members of the DHLAB, for the project and their advice, and swisstopo
+and the cantons for the open data.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendix
+
+\subsection*{A. Use of AI tools}
+\todo{}
+
+
+\subsection*{B. Additional tables and figures}
+\begin{table}[!ht]
+\centering\small
+\caption{Dataset (4\,000 tiles of 512$\times$512\,px at 1\,m).}\label{tab:data}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & train & val & test & buffer\\
+\midrule
+field tiles & 2765 & 367 & 343 & 45\\
+low-field tiles & 380 & 48 & 46 & 6\\
+field pixels$^a$ & 72.0\,\% & 73.0\,\% & 72.6\,\% & --\\
+hedge pixels$^a$ & 0.55\,\% & 0.44\,\% & 0.51\,\% & --\\
+\bottomrule
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\footnotesize\raggedright
+$^a$Share of pixels in field tiles.
+Per canton: BE 1789, ZH 669, FR 562, AG 497, LU 483 tiles.
+Instances per tile: mean 31, median 30, max 154; hedges in 57\,\% of tiles.
+Label year 2025; image year gap 0/1/2/4\,y: 695/2665/624/7 tiles.}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_curves.pdf}
+\caption{Instance F1 per epoch on val (solid) and on a fixed 400-tile train probe (dashed, logged for the later runs
+only). The triangle is the final model's F1 on all 3\,000 training tiles at its selected epoch (21). Training F1
+never exceeds val F1, so the models underfit rather than overfit. The grey-only curves use plain-grey input (their
+own domain), hence the higher values.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_iou.pdf}
+\caption{PQ as a function of the IoU threshold used to match predicted and reference parcels.}
+\label{fig:iou}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_stats.pdf}
+\caption{Per-tile image statistics over all 4\,000 tiles for the modern greyscale image, its fixed HistAugment
+version and the real 1946 twin (box: quartiles, whiskers: 5th--95th percentile). KS: two-sample
+Kolmogorov--Smirnov distance to the 1946 distribution (0 = identical, 1 = disjoint). HistAugment moves every
+statistic from the modern distribution onto the 1946 one.}
+\label{fig:stats}
+\end{figure*}
+
+\subsection*{C. All hand-corrected 1946 tiles}
+Fig.~\ref{fig:gtall} shows the ten 1946 test tiles we annotated (Section~\ref{sec:method}), with the final model's
+prediction (post-processing tuned on val) and its per-tile F1 at IoU 0.5.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_gt_all.pdf}
+\caption{The ten hand-corrected 1946 test tiles (tile id = LV95 corner, canton). For each: 1946 image, our reference
+(one colour per parcel, hedges magenta, ``uncertain'' areas white, excluded from scoring) and the final model's
+prediction. Parcel colours are arbitrary.}
+\label{fig:gtall}
+\end{figure*}
+
+\end{document}

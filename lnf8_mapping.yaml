@@ -1,0 +1,33 @@
+# LWB Nutzungsflächen lnf_code -> 8 land-use groups (class_scheme lnf8; scripts/10_build_lnf8.py).
+# Every polygon of these groups is one instance in instance_lnf8.tif. Codes not listed are background (0):
+# hedges 852/857/858 (dropped on purpose), summering area (621-625, 930-936), forest / unproductive / other
+# (897-911, 998). Overlays (921-928, 950-951) are never rasterized, as in label_mapping.yaml.
+# Ranges are inclusive [lo, hi].
+
+groups:
+  1:
+    name: arable_land            # Offene Ackerfläche + Kunstwiesen (temporary meadows, crop rotation)
+    ranges: [[501, 598]]
+    codes: [601, 602, 631, 632]  # 631/632 forage legume / grass seed production (contract arable)
+  2:
+    name: permanent_meadows      # Dauerwiesen
+    codes: [611, 612, 613, 635, 694, 697, 698]
+  3:
+    name: permanent_pastures     # Dauerweiden (618 wooded pasture in the LN; 625 is summering area -> background)
+    codes: [616, 617, 618, 660, 693]
+  4:
+    name: vineyards              # Rebflächen
+    codes: [701, 717, 735]
+  5:
+    name: fruit_orchards         # Obstanlagen
+    codes: [702, 703, 704, 730, 731]
+  6:
+    name: other_perennial_crops  # Übrige Dauerkulturen: berries, herbs, hops, asparagus, Christmas trees, nurseries...
+    ranges: [[705, 714], [718, 725]]
+    codes: [797, 798]
+  7:
+    name: protected_crops        # Geschützte Kulturen / greenhouses
+    ranges: [[801, 849]]
+  8:
+    name: litter_meadows         # Streueflächen in der LN
+    codes: [851]

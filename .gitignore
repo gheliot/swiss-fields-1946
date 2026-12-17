@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+
+# Large / regenerable data
+data/raw/
+data/tiles/
+
+# Model checkpoints
+*.pt
+*.pth
+
+# Optional: drop the previews too if you want a lean repo
+# data/hist1946_previews/
+# data/pilot_previews/
+
+# Third-party code (clone it, see README) and large caches
+external/
+data/colorized_test/
+
+# Course material / internal notebook, not part of the code submission
+Final_Report/Building thread.pdf
+Final_Report/project2_description*.pdf
+
+# Previews of the non-final runs (the final model's segmented_1946/ is kept)
+train/output/lnf8/segmented_1946/
+train/output/cur_meta/segmented_1946/
+train/output/cur_error/segmented_1946/
+train/output/gray/segmented_1946/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log.tex
+*.out
+*.synctex.gz
+train/output/seed1/segmented_1946/

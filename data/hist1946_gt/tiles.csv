@@ -1,0 +1,11 @@
+tile_id,canton,tile_type,pred_fields,pred_hedges,mask_done
+2646912_1259952,AG,field,47,2,False
+2653568_1254832,AG,field,63,4,False
+2584960_1136048,BE,field,14,0,False
+2620800_1167792,BE,field,43,4,False
+2620800_1161136,BE,field,17,0,False
+2621824_1213872,BE,field,39,1,False
+2592128_1191856,FR,field,48,0,False
+2701184_1270704,ZH,field,42,1,False
+2585984_1138608,BE,low_field,12,0,False
+2612096_1156528,BE,low_field,18,0,False

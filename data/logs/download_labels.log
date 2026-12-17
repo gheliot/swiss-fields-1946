@@ -1,0 +1,27 @@
+2026-10-26 13:15:56,938 INFO ok AR
+2026-10-26 13:15:57,213 INFO ok AI
+2026-10-26 13:15:57,307 INFO ok BS
+2026-10-26 13:15:57,744 INFO ok AG
+2026-10-26 13:15:58,063 INFO ok BL
+2026-10-26 13:15:58,064 INFO ok GE
+2026-10-26 13:15:58,632 INFO ok GL
+2026-10-26 13:15:58,855 INFO ok FR
+2026-10-26 13:15:59,469 INFO ok JU
+2026-10-26 13:16:01,447 INFO ok BE
+2026-10-26 13:16:02,291 INFO ok LU
+2026-10-26 13:16:02,666 INFO ok GR
+2026-10-26 13:16:06,691 INFO ok SG
+2026-10-26 13:16:07,282 INFO ok SH
+2026-10-26 13:16:08,104 INFO ok SO
+2026-10-26 13:16:09,917 INFO ok SZ
+2026-10-26 13:16:11,773 INFO ok TG
+2026-10-26 13:16:29,807 ERROR FAILED NE: 401 Client Error: Unauthorized for url: https://geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/NE/deu/lwb_nutzungsflaechen_v3_0_NE_gpkg_lv95.zip
+2026-10-26 13:16:30,967 INFO ok UR
+2026-10-26 13:16:31,878 ERROR FAILED NW: 401 Client Error: Unauthorized for url: https://geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/NW/deu/lwb_nutzungsflaechen_v2_0_NW_gpkg_lv95.zip
+2026-10-26 13:16:32,765 ERROR FAILED OW: 401 Client Error: Unauthorized for url: https://geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/OW/deu/lwb_nutzungsflaechen_v2_0_OW_gpkg_lv95.zip
+2026-10-26 13:16:33,824 INFO ok ZG
+2026-10-26 13:16:35,442 INFO ok VS
+2026-10-26 13:16:36,812 INFO ok ZH
+2026-10-26 13:16:42,159 ERROR FAILED TI: 401 Client Error: Unauthorized for url: https://geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/TI/deu/lwb_nutzungsflaechen_v3_0_TI_gpkg_lv95.zip
+2026-10-26 13:17:01,360 ERROR FAILED VD: 401 Client Error: Unauthorized for url: https://geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/VD/deu/lwb_nutzungsflaechen_v3_0_VD_gpkg_lv95.zip
+2026-10-26 13:17:01,372 INFO 26 cantons listed, 26 downloadable

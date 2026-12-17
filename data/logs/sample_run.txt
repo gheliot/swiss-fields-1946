@@ -1,0 +1,12 @@
+2026-10-26 14:16:07,186 INFO FR: 95701 label polygons in bbox, 83307 field, grid 96x125 tiles
+2026-10-26 14:16:15,789 INFO FR: candidate tiles {'field': 3068, 'low_field': 1221}
+2026-10-26 14:18:32,928 INFO BE: 550978 label polygons in bbox, 490132 field, grid 239x222 tiles
+2026-10-26 14:19:21,250 INFO BE: candidate tiles {'field': 7571, 'low_field': 5037}
+2026-10-26 14:20:34,106 INFO ZH: 199937 label polygons in bbox, 165010 field, grid 94x117 tiles
+2026-10-26 14:20:50,984 INFO ZH: candidate tiles {'field': 2636, 'low_field': 2553}
+2026-10-26 14:22:07,394 INFO AG: 196239 label polygons in bbox, 166692 field, grid 111x105 tiles
+2026-10-26 14:22:24,429 INFO AG: candidate tiles {'low_field': 2283, 'field': 2155}
+2026-10-26 14:23:25,350 INFO LU: 146348 label polygons in bbox, 124753 field, grid 102x113 tiles
+2026-10-26 14:23:40,349 INFO LU: candidate tiles {'field': 3100, 'low_field': 1554}
+2026-10-26 14:23:42,905 INFO candidates: {'field': {'AG': 2155, 'BE': 7571, 'FR': 3068, 'LU': 3100, 'ZH': 2636}, 'low_field': {'AG': 2283, 'BE': 5037, 'FR': 1221, 'LU': 1554, 'ZH': 2553}}
+2026-10-26 14:23:42,915 INFO sampled 4000 tiles: {'field': {'AG': 439, 'BE': 1579, 'FR': 492, 'LU': 426, 'ZH': 584}, 'low_field': {'AG': 58, 'BE': 210, 'FR': 70, 'LU': 57, 'ZH': 85}}, from 158 cells

@@ -1,0 +1,52 @@
+# LWB Nutzungsflächen (MGDM 153.1) lnf_code -> training group.
+# Attribute used: `lnf_code` (int), human-readable name in `nutzung`. Year: `bezugsjahr`.
+# Same flat schema in the v2.0 and v3.0 GeoPackage exports.
+#
+# Groups:
+#   field   -> semantic 1, gets an instance ID
+#   hedge   -> semantic 2, gets an instance ID
+#   ignore  -> semantic 0, no instance (non-field land use inside the agricultural layer)
+#   overlay -> NOT rasterized at all. These polygons have ist_ueberlagernd = true: tree points/
+#              buffers and strip programmes drawn ON TOP of a field polygon. Rasterizing them would
+#              punch holes in (or duplicate) the underlying field.
+# Any code not listed here falls into `default_group` and is logged as unmapped.
+#
+# Ranges are inclusive [lo, hi]; `except` overrides a range.
+
+default_group: ignore
+
+field:
+  ranges:
+    - [501, 598]   # open arable land: cereals, maize, beets, potatoes, rapeseed, vegetables (field),
+                   # fallows (556 Buntbrache, 557 Rotationsbrache), 559 Saum, 572 Nützlingsstreifen
+    - [601, 698]   # temporary meadows (601/602), permanent meadows (611-613), pastures (616/617),
+                   # 631/632 seed grass, 635 riparian meadows, 693-698 other grassland
+  codes:
+    - 851          # Streueflächen in der LN (litter meadows; meadow-like parcels)
+  except:          # -> ignore
+    - 618          # Waldweiden (wooded pasture)
+    - 621          # Heuwiesen im Sömmerungsgebiet (summering area)
+    - 622          #   "
+    - 623          #   "
+    - 625          # Waldweiden (summering area)
+
+hedge:
+  codes:
+    - 852          # Hecken-, Feld- und Ufergehölze (mit Krautsaum)
+    - 857          # Hecken-, Feld- und Ufergehölze (mit Pufferstreifen)
+    - 858          # Hecken-, Feld- und Ufergehölze (regionsspezifische BFF)
+
+ignore:
+  codes: [618, 621, 622, 623, 625]   # excluded from field above (wooded / summering-area grassland)
+  ranges:
+    - [701, 798]   # vineyards, orchards, berries, Christmas trees, nurseries, other permanent crops
+    - [801, 849]   # greenhouses / protected cultivation
+    - [897, 911]   # other areas in the LN, forest (901), unproductive land, ditches/ponds,
+                   # dry-stone walls, unpaved paths, house gardens, agricultural buildings
+    - [930, 936]   # summering pastures and summering-area meadows/litter areas
+    - [998, 998]   # other areas outside LN and summering area
+
+overlay:
+  ranges:
+    - [921, 928]   # high-trunk orchard trees, nut trees, chestnuts, single trees/alleys (points/buffers)
+    - [950, 951]   # Ackerschonstreifen, Getreide in weiter Reihe (strip programmes on arable land)

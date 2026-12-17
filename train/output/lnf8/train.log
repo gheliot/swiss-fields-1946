@@ -1,0 +1,276 @@
+2026-11-10 11:30:20,301 INFO train 3000 tiles (train_3000, hist_aug), val 415 tiles (hist_fixed), train probe 400, device cuda, classes lnf8 (8)
+2026-11-10 11:30:20,322 INFO Creating backbone-agnostic Mask2Former model...
+2026-11-10 11:30:20,322 INFO   - Mask2Former base: facebook/mask2former-swin-small-coco-instance
+2026-11-10 11:30:20,322 INFO   - Backbone: facebook/dinov2-base (kind=vit)
+2026-11-10 11:30:20,322 INFO   - Expected channels: [96, 192, 384, 768]
+2026-11-10 11:30:20,322 INFO   - Freeze backbone: True
+2026-11-10 11:30:21,672 INFO   - Resolved layers_to_extract: [2, 5, 8, 11]
+2026-11-10 11:30:21,674 INFO Backbone weights frozen.
+2026-11-10 11:30:21,674 INFO Successfully created backbone-agnostic Mask2Former model.
+2026-11-10 11:30:22,062 INFO trainable params 21.0M / total 107.6M
+2026-11-10 11:31:34,892 INFO epoch 0 step 50/11250 loss 78.4972 lr 2.50e-05 1.46s/step
+2026-11-10 11:32:29,972 INFO epoch 0 step 100/11250 loss 59.0434 lr 5.00e-05 1.28s/step
+2026-11-10 11:33:24,786 INFO epoch 0 step 150/11250 loss 52.5229 lr 7.50e-05 1.22s/step
+2026-11-10 11:34:18,116 INFO epoch 0 step 200/11250 loss 50.4714 lr 1.00e-04 1.18s/step
+2026-11-10 11:35:11,680 INFO epoch 0 step 250/11250 loss 49.1169 lr 9.95e-05 1.16s/step
+2026-11-10 11:36:08,029 INFO epoch 0 step 300/11250 loss 49.4618 lr 9.91e-05 1.15s/step
+2026-11-10 11:37:01,461 INFO epoch 0 step 350/11250 loss 47.5548 lr 9.86e-05 1.14s/step
+2026-11-10 11:39:00,318 INFO EPOCH {"epoch": 0, "step": 375, "train_loss": 54.71747368367513, "epoch_min": 7.020976809660594, "val_f1": 0.4355923896092323, "val_precision": 0.5471233490038057, "val_recall": 0.3618328521726257, "val_matched_iou": 0.767832111533986, "val_field_iou": 0.6714732173374234, "val_tp": 4888, "val_fp": 4046, "val_fn": 8621, "val_class_acc": 0.734860883797054, "train_f1": 0.409854985197451, "train_precision": 0.4850932414776102, "train_recall": 0.35482189400521286, "train_matched_iou": 0.7566641879993021, "train_field_iou": 0.6523255312065259, "train_tp": 4084, "train_fp": 4335, "train_fn": 7426, "train_class_acc": 0.7284524975514202}
+2026-11-10 11:39:00,795 INFO new best val_f1 0.4356 at epoch 0
+2026-11-10 11:39:36,538 INFO epoch 1 step 400/11250 loss 48.2672 lr 9.82e-05 1.43s/step
+2026-11-10 11:40:29,687 INFO epoch 1 step 450/11250 loss 46.4088 lr 9.77e-05 1.19s/step
+2026-11-10 11:41:22,578 INFO epoch 1 step 500/11250 loss 47.5607 lr 9.73e-05 1.13s/step
+2026-11-10 11:42:16,353 INFO epoch 1 step 550/11250 loss 45.9690 lr 9.68e-05 1.12s/step
+2026-11-10 11:43:12,448 INFO epoch 1 step 600/11250 loss 46.3710 lr 9.64e-05 1.12s/step
+2026-11-10 11:44:11,727 INFO epoch 1 step 650/11250 loss 45.4805 lr 9.59e-05 1.13s/step
+2026-11-10 11:45:18,829 INFO epoch 1 step 700/11250 loss 44.9153 lr 9.55e-05 1.16s/step
+2026-11-10 11:46:15,692 INFO epoch 1 step 750/11250 loss 45.2438 lr 9.50e-05 1.16s/step
+2026-11-10 11:48:08,525 INFO EPOCH {"epoch": 1, "step": 750, "train_loss": 46.14435552978516, "epoch_min": 7.24826033115387, "val_f1": 0.4431072210065645, "val_precision": 0.5767176931292275, "val_recall": 0.3597601598934044, "val_matched_iou": 0.7748018755936061, "val_field_iou": 0.6497840172702078, "val_tp": 4860, "val_fp": 3567, "val_fn": 8649, "val_class_acc": 0.7606995884773663, "train_f1": 0.4202322580645161, "train_precision": 0.5176096630642085, "train_recall": 0.35369244135534317, "train_matched_iou": 0.7619151853097131, "train_field_iou": 0.610300818469137, "train_tp": 4071, "train_fp": 3794, "train_fn": 7439, "train_class_acc": 0.7501842299189388}
+2026-11-10 11:48:09,194 INFO new best val_f1 0.4431 at epoch 1
+2026-11-10 11:49:22,270 INFO epoch 2 step 800/11250 loss 45.4379 lr 9.46e-05 1.46s/step
+2026-11-10 11:50:27,415 INFO epoch 2 step 850/11250 loss 44.6370 lr 9.41e-05 1.38s/step
+2026-11-10 11:51:34,027 INFO epoch 2 step 900/11250 loss 45.5391 lr 9.37e-05 1.37s/step
+2026-11-10 11:52:38,148 INFO epoch 2 step 950/11250 loss 44.0421 lr 9.32e-05 1.34s/step
+2026-11-10 11:53:42,164 INFO epoch 2 step 1000/11250 loss 45.0775 lr 9.28e-05 1.33s/step
+2026-11-10 11:54:50,628 INFO epoch 2 step 1050/11250 loss 44.2682 lr 9.23e-05 1.34s/step
+2026-11-10 11:55:59,657 INFO epoch 2 step 1100/11250 loss 43.5500 lr 9.19e-05 1.34s/step
+2026-11-10 11:58:23,492 INFO EPOCH {"epoch": 2, "step": 1125, "train_loss": 44.54022520955404, "epoch_min": 8.322298570473988, "val_f1": 0.43465646841619404, "val_precision": 0.535064935064935, "val_recall": 0.36597823673106816, "val_matched_iou": 0.7722994057784518, "val_field_iou": 0.647462657666816, "val_tp": 4944, "val_fp": 4296, "val_fn": 8565, "val_class_acc": 0.7736650485436893, "train_f1": 0.40598395748240734, "train_precision": 0.4681647940074906, "train_recall": 0.3583840139009557, "train_matched_iou": 0.7605328258109926, "train_field_iou": 0.6194013964278303, "train_tp": 4125, "train_fp": 4686, "train_fn": 7385, "train_class_acc": 0.7616969696969697}
+2026-11-10 11:59:09,831 INFO epoch 3 step 1150/11250 loss 44.3007 lr 9.14e-05 1.84s/step
+2026-11-10 12:00:19,616 INFO epoch 3 step 1200/11250 loss 43.9319 lr 9.10e-05 1.54s/step
+2026-11-10 12:01:27,247 INFO epoch 3 step 1250/11250 loss 43.9941 lr 9.05e-05 1.47s/step
+2026-11-10 12:02:38,223 INFO epoch 3 step 1300/11250 loss 44.3208 lr 9.01e-05 1.45s/step
+2026-11-10 12:03:47,535 INFO epoch 3 step 1350/11250 loss 44.1463 lr 8.96e-05 1.44s/step
+2026-11-10 12:04:56,198 INFO epoch 3 step 1400/11250 loss 43.3185 lr 8.92e-05 1.43s/step
+2026-11-10 12:06:03,238 INFO epoch 3 step 1450/11250 loss 42.9163 lr 8.87e-05 1.41s/step
+2026-11-10 12:07:08,685 INFO epoch 3 step 1500/11250 loss 42.3619 lr 8.82e-05 1.40s/step
+2026-11-10 12:09:15,083 INFO EPOCH {"epoch": 3, "step": 1500, "train_loss": 43.618681976318356, "epoch_min": 8.749025166034698, "val_f1": 0.44671906415646134, "val_precision": 0.5836417910447761, "val_recall": 0.3618328521726257, "val_matched_iou": 0.776117765862067, "val_field_iou": 0.6409079901548654, "val_tp": 4888, "val_fp": 3487, "val_fn": 8621, "val_class_acc": 0.7792553191489362, "train_f1": 0.424997426129929, "train_precision": 0.5214754926730673, "train_recall": 0.3586446568201564, "train_matched_iou": 0.7654146346885026, "train_field_iou": 0.6217427626379589, "train_tp": 4128, "train_fp": 3788, "train_fn": 7382, "train_class_acc": 0.7686531007751938}
+2026-11-10 12:09:15,682 INFO new best val_f1 0.4467 at epoch 3
+2026-11-10 12:10:40,261 INFO epoch 4 step 1550/11250 loss 42.8379 lr 8.78e-05 1.69s/step
+2026-11-10 12:11:54,921 INFO epoch 4 step 1600/11250 loss 43.6928 lr 8.73e-05 1.59s/step
+2026-11-10 12:13:08,339 INFO epoch 4 step 1650/11250 loss 42.7776 lr 8.69e-05 1.55s/step
+2026-11-10 12:14:19,688 INFO epoch 4 step 1700/11250 loss 42.7859 lr 8.64e-05 1.52s/step
+2026-11-10 12:15:35,103 INFO epoch 4 step 1750/11250 loss 42.6349 lr 8.60e-05 1.52s/step
+2026-11-10 12:16:50,360 INFO epoch 4 step 1800/11250 loss 44.0197 lr 8.55e-05 1.52s/step
+2026-11-10 12:18:08,620 INFO epoch 4 step 1850/11250 loss 42.8368 lr 8.51e-05 1.52s/step
+2026-11-10 12:20:48,160 INFO EPOCH {"epoch": 4, "step": 1875, "train_loss": 43.02350548299154, "epoch_min": 9.37404823700587, "val_f1": 0.44658469306652954, "val_precision": 0.6060913705583756, "val_recall": 0.35354208305574064, "val_matched_iou": 0.7791516233513508, "val_field_iou": 0.6244433242824154, "val_tp": 4776, "val_fp": 3104, "val_fn": 8733, "val_class_acc": 0.7738693467336684, "train_f1": 0.4302585381423556, "train_precision": 0.5548847420417125, "train_recall": 0.35134665508253693, "train_matched_iou": 0.7675535321239715, "train_field_iou": 0.6072066812883951, "train_tp": 4044, "train_fp": 3244, "train_fn": 7466, "train_class_acc": 0.7670623145400594}
+2026-11-10 12:21:35,815 INFO epoch 5 step 1900/11250 loss 43.0324 lr 8.46e-05 1.88s/step
+2026-11-10 12:22:48,566 INFO epoch 5 step 1950/11250 loss 42.0820 lr 8.42e-05 1.60s/step
+2026-11-10 12:24:01,382 INFO epoch 5 step 2000/11250 loss 43.0546 lr 8.37e-05 1.54s/step
+2026-11-10 12:25:10,231 INFO epoch 5 step 2050/11250 loss 42.8410 lr 8.33e-05 1.49s/step
+2026-11-10 12:26:25,023 INFO epoch 5 step 2100/11250 loss 42.0292 lr 8.28e-05 1.49s/step
+2026-11-10 12:27:40,063 INFO epoch 5 step 2150/11250 loss 42.2099 lr 8.24e-05 1.50s/step
+2026-11-10 12:28:53,237 INFO epoch 5 step 2200/11250 loss 43.0782 lr 8.19e-05 1.49s/step
+2026-11-10 12:30:04,458 INFO epoch 5 step 2250/11250 loss 42.8310 lr 8.15e-05 1.48s/step
+2026-11-10 12:32:22,467 INFO EPOCH {"epoch": 5, "step": 2250, "train_loss": 42.618958811442056, "epoch_min": 9.262376197179158, "val_f1": 0.4462795319054979, "val_precision": 0.5530866900175131, "val_recall": 0.3740469316751795, "val_matched_iou": 0.7752761824575433, "val_field_iou": 0.6486301274814844, "val_tp": 5053, "val_fp": 4083, "val_fn": 8456, "val_class_acc": 0.7644963388086286, "train_f1": 0.4241911398705824, "train_precision": 0.4966200466200466, "train_recall": 0.37019982623805386, "train_matched_iou": 0.761970855805494, "train_field_iou": 0.6121332337411238, "train_tp": 4261, "train_fp": 4319, "train_fn": 7249, "train_class_acc": 0.7599155127904248}
+2026-11-10 12:33:51,555 INFO epoch 6 step 2300/11250 loss 42.4385 lr 8.10e-05 1.77s/step
+2026-11-10 12:35:06,411 INFO epoch 6 step 2350/11250 loss 41.8759 lr 8.06e-05 1.63s/step
+2026-11-10 12:36:21,177 INFO epoch 6 step 2400/11250 loss 42.9161 lr 8.01e-05 1.59s/step
+2026-11-10 12:37:41,289 INFO epoch 6 step 2450/11250 loss 42.6216 lr 7.97e-05 1.59s/step
+2026-11-10 12:38:57,290 INFO epoch 6 step 2500/11250 loss 41.3973 lr 7.92e-05 1.58s/step
+2026-11-10 12:40:13,161 INFO epoch 6 step 2550/11250 loss 41.8829 lr 7.88e-05 1.57s/step
+2026-11-10 12:41:25,481 INFO epoch 6 step 2600/11250 loss 42.3923 lr 7.83e-05 1.55s/step
+2026-11-10 12:44:39,106 INFO EPOCH {"epoch": 6, "step": 2625, "train_loss": 42.29943290201823, "epoch_min": 9.667722868919373, "val_f1": 0.4369254341164453, "val_precision": 0.513968158606188, "val_recall": 0.3799689096158117, "val_matched_iou": 0.77586008895431, "val_field_iou": 0.6378303775109823, "val_tp": 5133, "val_fp": 4854, "val_fn": 8376, "val_class_acc": 0.7732320280537697, "train_f1": 0.4153425183620566, "train_precision": 0.4641132925651754, "train_recall": 0.37584708948740225, "train_matched_iou": 0.7618127191626883, "train_field_iou": 0.6050035367152315, "train_tp": 4326, "train_fp": 4995, "train_fn": 7184, "train_class_acc": 0.7787794729542302}
+2026-11-10 12:45:24,524 INFO epoch 7 step 2650/11250 loss 41.4931 lr 7.79e-05 1.80s/step
+2026-11-10 12:46:37,323 INFO epoch 7 step 2700/11250 loss 42.4323 lr 7.74e-05 1.57s/step
+2026-11-10 12:47:44,926 INFO epoch 7 step 2750/11250 loss 42.4681 lr 7.69e-05 1.48s/step
+2026-11-10 12:48:57,224 INFO epoch 7 step 2800/11250 loss 42.1810 lr 7.65e-05 1.47s/step
+2026-11-10 12:50:14,033 INFO epoch 7 step 2850/11250 loss 42.5976 lr 7.60e-05 1.49s/step
+2026-11-10 12:51:26,991 INFO epoch 7 step 2900/11250 loss 42.1305 lr 7.56e-05 1.48s/step
+2026-11-10 12:52:39,564 INFO epoch 7 step 2950/11250 loss 41.0651 lr 7.51e-05 1.48s/step
+2026-11-10 12:53:46,800 INFO epoch 7 step 3000/11250 loss 41.7327 lr 7.47e-05 1.46s/step
+2026-11-10 12:55:48,777 INFO EPOCH {"epoch": 7, "step": 3000, "train_loss": 42.04717133585612, "epoch_min": 9.120311550299327, "val_f1": 0.4563385253496889, "val_precision": 0.5648896657199038, "val_recall": 0.382781849137612, "val_matched_iou": 0.7772622627314314, "val_field_iou": 0.6652873375642928, "val_tp": 5171, "val_fp": 3983, "val_fn": 8338, "val_class_acc": 0.7712241345967897, "train_f1": 0.43217334864446555, "train_precision": 0.5080408498650076, "train_recall": 0.37602085143353603, "train_matched_iou": 0.7641742888796547, "train_field_iou": 0.6364220499072184, "train_tp": 4328, "train_fp": 4191, "train_fn": 7182, "train_class_acc": 0.7811922365988909}
+2026-11-10 12:55:49,338 INFO new best val_f1 0.4563 at epoch 7
+2026-11-10 12:57:10,346 INFO epoch 8 step 3050/11250 loss 40.8597 lr 7.42e-05 1.62s/step
+2026-11-10 12:58:23,863 INFO epoch 8 step 3100/11250 loss 42.1723 lr 7.38e-05 1.55s/step
+2026-11-10 12:59:34,146 INFO epoch 8 step 3150/11250 loss 41.9425 lr 7.33e-05 1.50s/step
+2026-11-10 13:00:43,619 INFO epoch 8 step 3200/11250 loss 41.1707 lr 7.29e-05 1.47s/step
+2026-11-10 13:01:57,625 INFO epoch 8 step 3250/11250 loss 41.5197 lr 7.24e-05 1.47s/step
+2026-11-10 13:03:09,388 INFO epoch 8 step 3300/11250 loss 41.9823 lr 7.20e-05 1.47s/step
+2026-11-10 13:04:21,460 INFO epoch 8 step 3350/11250 loss 42.3580 lr 7.15e-05 1.46s/step
+2026-11-10 13:06:57,284 INFO EPOCH {"epoch": 8, "step": 3375, "train_loss": 41.69139840698242, "epoch_min": 9.047680068016053, "val_f1": 0.45778764671228533, "val_precision": 0.5902079925216172, "val_recall": 0.37389888222666373, "val_matched_iou": 0.7805466042884054, "val_field_iou": 0.6550766599981179, "val_tp": 5051, "val_fp": 3507, "val_fn": 8458, "val_class_acc": 0.7622253019204118, "train_f1": 0.43878812860676014, "train_precision": 0.5391238288174222, "train_recall": 0.36993918331885317, "train_matched_iou": 0.7673559467106732, "train_field_iou": 0.624229780912427, "train_tp": 4258, "train_fp": 3640, "train_fn": 7252, "train_class_acc": 0.7780648191639268}
+2026-11-10 13:06:57,801 INFO new best val_f1 0.4578 at epoch 8
+2026-11-10 13:07:42,199 INFO epoch 9 step 3400/11250 loss 42.8694 lr 7.11e-05 1.78s/step
+2026-11-10 13:08:54,418 INFO epoch 9 step 3450/11250 loss 40.6989 lr 7.06e-05 1.55s/step
+2026-11-10 13:10:02,840 INFO epoch 9 step 3500/11250 loss 41.4517 lr 7.02e-05 1.48s/step
+2026-11-10 13:11:12,735 INFO epoch 9 step 3550/11250 loss 41.4914 lr 6.97e-05 1.46s/step
+2026-11-10 13:12:26,447 INFO epoch 9 step 3600/11250 loss 42.0019 lr 6.93e-05 1.46s/step
+2026-11-10 13:13:38,613 INFO epoch 9 step 3650/11250 loss 41.6102 lr 6.88e-05 1.46s/step
+2026-11-10 13:14:49,771 INFO epoch 9 step 3700/11250 loss 41.6105 lr 6.84e-05 1.45s/step
+2026-11-10 13:15:55,233 INFO epoch 9 step 3750/11250 loss 41.1968 lr 6.79e-05 1.43s/step
+2026-11-10 13:18:02,356 INFO EPOCH {"epoch": 9, "step": 3750, "train_loss": 41.5328224995931, "epoch_min": 8.957153427600861, "val_f1": 0.440281820866557, "val_precision": 0.5118697272905631, "val_recall": 0.38626101117773337, "val_matched_iou": 0.7736454410571721, "val_field_iou": 0.6419524752451886, "val_tp": 5218, "val_fp": 4976, "val_fn": 8291, "val_class_acc": 0.7761594480643925, "train_f1": 0.41999430902020296, "train_precision": 0.462406015037594, "train_recall": 0.3847089487402259, "train_matched_iou": 0.7598861089807066, "train_field_iou": 0.6124804536346462, "train_tp": 4428, "train_fp": 5148, "train_fn": 7082, "train_class_acc": 0.7782294489611563}
+2026-11-10 13:19:25,244 INFO epoch 10 step 3800/11250 loss 42.3536 lr 6.75e-05 1.64s/step
+2026-11-10 13:20:37,555 INFO epoch 10 step 3850/11250 loss 41.0344 lr 6.70e-05 1.55s/step
+2026-11-10 13:21:45,485 INFO epoch 10 step 3900/11250 loss 41.6356 lr 6.65e-05 1.48s/step
+2026-11-10 13:22:58,947 INFO epoch 10 step 3950/11250 loss 40.9065 lr 6.61e-05 1.48s/step
+2026-11-10 13:24:04,958 INFO epoch 10 step 4000/11250 loss 40.8177 lr 6.56e-05 1.45s/step
+2026-11-10 13:25:19,250 INFO epoch 10 step 4050/11250 loss 41.0200 lr 6.52e-05 1.45s/step
+2026-11-10 13:26:23,217 INFO epoch 10 step 4100/11250 loss 41.7433 lr 6.47e-05 1.43s/step
+2026-11-10 13:28:50,289 INFO EPOCH {"epoch": 10, "step": 4125, "train_loss": 41.33163549804687, "epoch_min": 8.824086499214172, "val_f1": 0.45234493192133124, "val_precision": 0.5669827105409927, "val_recall": 0.37626767340291656, "val_matched_iou": 0.7749288897562329, "val_field_iou": 0.6192239269619635, "val_tp": 5083, "val_fp": 3882, "val_fn": 8426, "val_class_acc": 0.7831988982884124, "train_f1": 0.4279643868878996, "train_precision": 0.5122305643012836, "train_recall": 0.36750651607298, "train_matched_iou": 0.7626631560930403, "train_field_iou": 0.5882730232922871, "train_tp": 4230, "train_fp": 4028, "train_fn": 7280, "train_class_acc": 0.791016548463357}
+2026-11-10 13:29:31,390 INFO epoch 11 step 4150/11250 loss 41.6694 lr 6.43e-05 1.63s/step
+2026-11-10 13:30:37,689 INFO epoch 11 step 4200/11250 loss 41.0017 lr 6.38e-05 1.43s/step
+2026-11-10 13:31:46,772 INFO epoch 11 step 4250/11250 loss 40.7338 lr 6.34e-05 1.41s/step
+2026-11-10 13:32:53,041 INFO epoch 11 step 4300/11250 loss 41.1646 lr 6.29e-05 1.38s/step
+2026-11-10 13:34:02,063 INFO epoch 11 step 4350/11250 loss 41.6536 lr 6.25e-05 1.38s/step
+2026-11-10 13:35:07,379 INFO epoch 11 step 4400/11250 loss 41.0061 lr 6.20e-05 1.37s/step
+2026-11-10 13:36:10,001 INFO epoch 11 step 4450/11250 loss 40.6332 lr 6.16e-05 1.35s/step
+2026-11-10 13:37:09,757 INFO epoch 11 step 4500/11250 loss 41.4249 lr 6.11e-05 1.33s/step
+2026-11-10 13:39:04,842 INFO EPOCH {"epoch": 11, "step": 4500, "train_loss": 41.1270046895345, "epoch_min": 8.31741278966268, "val_f1": 0.45125752594047563, "val_precision": 0.5331987891019172, "val_recall": 0.3911466429787549, "val_matched_iou": 0.7761941298302285, "val_field_iou": 0.6567558108824784, "val_tp": 5284, "val_fp": 4626, "val_fn": 8225, "val_class_acc": 0.7867146101438305, "train_f1": 0.4232701971395439, "train_precision": 0.4768125408229915, "train_recall": 0.3805386620330148, "train_matched_iou": 0.764750787772545, "train_field_iou": 0.6204533280624056, "train_tp": 4380, "train_fp": 4806, "train_fn": 7130, "train_class_acc": 0.7947488584474885}
+2026-11-10 13:40:13,275 INFO epoch 12 step 4550/11250 loss 41.4700 lr 6.07e-05 1.36s/step
+2026-11-10 13:41:18,202 INFO epoch 12 step 4600/11250 loss 41.0244 lr 6.02e-05 1.33s/step
+2026-11-10 13:42:25,430 INFO epoch 12 step 4650/11250 loss 41.0337 lr 5.98e-05 1.34s/step
+2026-11-10 13:43:28,604 INFO epoch 12 step 4700/11250 loss 41.4639 lr 5.93e-05 1.32s/step
+2026-11-10 13:44:31,737 INFO epoch 12 step 4750/11250 loss 41.1703 lr 5.89e-05 1.31s/step
+2026-11-10 13:45:37,351 INFO epoch 12 step 4800/11250 loss 40.3347 lr 5.84e-05 1.31s/step
+2026-11-10 13:46:44,014 INFO epoch 12 step 4850/11250 loss 40.2649 lr 5.80e-05 1.31s/step
+2026-11-10 13:49:14,716 INFO EPOCH {"epoch": 12, "step": 4875, "train_loss": 40.903463419596356, "epoch_min": 8.14760457277298, "val_f1": 0.4616558908045977, "val_precision": 0.5866712313134771, "val_recall": 0.3805611074098749, "val_matched_iou": 0.7798563235546052, "val_field_iou": 0.6579507196744107, "val_tp": 5141, "val_fp": 3622, "val_fn": 8368, "val_class_acc": 0.7914802567593854, "train_f1": 0.4393816110659073, "train_precision": 0.5298013245033113, "train_recall": 0.37532580364900087, "train_matched_iou": 0.7671286637405078, "train_field_iou": 0.6252473277012931, "train_tp": 4320, "train_fp": 3834, "train_fn": 7190, "train_class_acc": 0.794675925925926}
+2026-11-10 13:49:15,314 INFO new best val_f1 0.4617 at epoch 12
+2026-11-10 13:49:57,974 INFO epoch 13 step 4900/11250 loss 40.8543 lr 5.75e-05 1.71s/step
+2026-11-10 13:51:04,870 INFO epoch 13 step 4950/11250 loss 41.2731 lr 5.71e-05 1.46s/step
+2026-11-10 13:52:11,400 INFO epoch 13 step 5000/11250 loss 40.7558 lr 5.66e-05 1.41s/step
+2026-11-10 13:53:11,163 INFO epoch 13 step 5050/11250 loss 40.6282 lr 5.62e-05 1.35s/step
+2026-11-10 13:54:18,279 INFO epoch 13 step 5100/11250 loss 39.7316 lr 5.57e-05 1.35s/step
+2026-11-10 13:55:26,735 INFO epoch 13 step 5150/11250 loss 40.9424 lr 5.52e-05 1.35s/step
+2026-11-10 13:56:33,400 INFO epoch 13 step 5200/11250 loss 41.1975 lr 5.48e-05 1.35s/step
+2026-11-10 13:57:36,805 INFO epoch 13 step 5250/11250 loss 40.7273 lr 5.43e-05 1.34s/step
+2026-11-10 13:59:47,452 INFO EPOCH {"epoch": 13, "step": 5250, "train_loss": 40.75773563639323, "epoch_min": 8.358172150452932, "val_f1": 0.45744129834254144, "val_precision": 0.5486075163060358, "val_recall": 0.39225701384262346, "val_matched_iou": 0.775238961794361, "val_field_iou": 0.6450283721511941, "val_tp": 5299, "val_fp": 4360, "val_fn": 8210, "val_class_acc": 0.7867522173995093, "train_f1": 0.42957062366427046, "train_precision": 0.4871116986120291, "train_recall": 0.3841876629018245, "train_matched_iou": 0.7632114111054908, "train_field_iou": 0.6107065425643722, "train_tp": 4422, "train_fp": 4656, "train_fn": 7088, "train_class_acc": 0.7939846223428313}
+2026-11-10 14:01:05,715 INFO epoch 14 step 5300/11250 loss 40.4717 lr 5.39e-05 1.56s/step
+2026-11-10 14:02:12,677 INFO epoch 14 step 5350/11250 loss 40.6463 lr 5.34e-05 1.45s/step
+2026-11-10 14:03:21,273 INFO epoch 14 step 5400/11250 loss 41.2142 lr 5.30e-05 1.42s/step
+2026-11-10 14:04:26,765 INFO epoch 14 step 5450/11250 loss 40.9224 lr 5.25e-05 1.40s/step
+2026-11-10 14:05:37,602 INFO epoch 14 step 5500/11250 loss 40.8685 lr 5.21e-05 1.40s/step
+2026-11-10 14:06:44,170 INFO epoch 14 step 5550/11250 loss 40.6497 lr 5.16e-05 1.39s/step
+2026-11-10 14:07:47,059 INFO epoch 14 step 5600/11250 loss 39.8161 lr 5.12e-05 1.37s/step
+2026-11-10 14:10:09,958 INFO EPOCH {"epoch": 14, "step": 5625, "train_loss": 40.602794876098635, "epoch_min": 8.469565471013388, "val_f1": 0.46243704236678373, "val_precision": 0.5399288396916386, "val_recall": 0.4043970686209194, "val_matched_iou": 0.7744360318576681, "val_field_iou": 0.666792628722332, "val_tp": 5463, "val_fp": 4655, "val_fn": 8046, "val_class_acc": 0.7827201171517482, "train_f1": 0.43312649164677797, "train_precision": 0.480614406779661, "train_recall": 0.3941789748045178, "train_matched_iou": 0.7627989756301325, "train_field_iou": 0.6349652780339097, "train_tp": 4537, "train_fp": 4903, "train_fn": 6973, "train_class_acc": 0.7965616045845272}
+2026-11-10 14:10:10,702 INFO new best val_f1 0.4624 at epoch 14
+2026-11-10 14:10:53,945 INFO epoch 15 step 5650/11250 loss 40.9249 lr 5.07e-05 1.73s/step
+2026-11-10 14:12:00,550 INFO epoch 15 step 5700/11250 loss 40.0475 lr 5.03e-05 1.46s/step
+2026-11-10 14:13:04,315 INFO epoch 15 step 5750/11250 loss 40.5989 lr 4.98e-05 1.39s/step
+2026-11-10 14:14:12,931 INFO epoch 15 step 5800/11250 loss 40.6988 lr 4.94e-05 1.38s/step
+2026-11-10 14:15:18,906 INFO epoch 15 step 5850/11250 loss 40.2204 lr 4.89e-05 1.37s/step
+2026-11-10 14:16:26,742 INFO epoch 15 step 5900/11250 loss 40.4513 lr 4.85e-05 1.37s/step
+2026-11-10 14:17:37,879 INFO epoch 15 step 5950/11250 loss 40.4050 lr 4.80e-05 1.38s/step
+2026-11-10 14:18:42,321 INFO epoch 15 step 6000/11250 loss 40.4638 lr 4.76e-05 1.36s/step
+2026-11-10 14:20:37,080 INFO EPOCH {"epoch": 15, "step": 6000, "train_loss": 40.44642033894857, "epoch_min": 8.526976668834687, "val_f1": 0.46408497455189207, "val_precision": 0.5770416024653313, "val_recall": 0.3881116292841809, "val_matched_iou": 0.7777978561590876, "val_field_iou": 0.6614756879107594, "val_tp": 5243, "val_fp": 3843, "val_fn": 8266, "val_class_acc": 0.7722677856189205, "train_f1": 0.44741702021462443, "train_precision": 0.5257478005865103, "train_recall": 0.3894005212858384, "train_matched_iou": 0.7651585547523297, "train_field_iou": 0.6489002165140222, "train_tp": 4482, "train_fp": 4043, "train_fn": 7028, "train_class_acc": 0.788041053101294}
+2026-11-10 14:20:37,727 INFO new best val_f1 0.4641 at epoch 15
+2026-11-10 14:21:53,119 INFO epoch 16 step 6050/11250 loss 40.8164 lr 4.71e-05 1.51s/step
+2026-11-10 14:23:00,517 INFO epoch 16 step 6100/11250 loss 39.8762 lr 4.67e-05 1.43s/step
+2026-11-10 14:24:08,134 INFO epoch 16 step 6150/11250 loss 41.3268 lr 4.62e-05 1.40s/step
+2026-11-10 14:25:12,633 INFO epoch 16 step 6200/11250 loss 40.2789 lr 4.58e-05 1.37s/step
+2026-11-10 14:26:16,897 INFO epoch 16 step 6250/11250 loss 39.4983 lr 4.53e-05 1.36s/step
+2026-11-10 14:27:19,551 INFO epoch 16 step 6300/11250 loss 39.9139 lr 4.49e-05 1.34s/step
+2026-11-10 14:28:28,687 INFO epoch 16 step 6350/11250 loss 39.8804 lr 4.44e-05 1.35s/step
+2026-11-10 14:30:45,654 INFO EPOCH {"epoch": 16, "step": 6375, "train_loss": 40.27362062072754, "epoch_min": 8.371581331888835, "val_f1": 0.45877953425123236, "val_precision": 0.5385613089893245, "val_recall": 0.39958546154415575, "val_matched_iou": 0.7771159797787763, "val_field_iou": 0.6671466159533025, "val_tp": 5398, "val_fp": 4625, "val_fn": 8111, "val_class_acc": 0.7893664320118562, "train_f1": 0.43028270244369904, "train_precision": 0.4797008547008547, "train_recall": 0.39009556907037357, "train_matched_iou": 0.7643084457402318, "train_field_iou": 0.6375174448156211, "train_tp": 4490, "train_fp": 4870, "train_fn": 7020, "train_class_acc": 0.7951002227171492}
+2026-11-10 14:31:21,345 INFO epoch 17 step 6400/11250 loss 40.8643 lr 4.39e-05 1.42s/step
+2026-11-10 14:32:26,093 INFO epoch 17 step 6450/11250 loss 40.0399 lr 4.35e-05 1.34s/step
+2026-11-10 14:33:27,633 INFO epoch 17 step 6500/11250 loss 40.4122 lr 4.30e-05 1.29s/step
+2026-11-10 14:34:35,701 INFO epoch 17 step 6550/11250 loss 39.6148 lr 4.26e-05 1.31s/step
+2026-11-10 14:35:38,174 INFO epoch 17 step 6600/11250 loss 40.3083 lr 4.21e-05 1.30s/step
+2026-11-10 14:36:40,164 INFO epoch 17 step 6650/11250 loss 40.0209 lr 4.17e-05 1.29s/step
+2026-11-10 14:37:43,625 INFO epoch 17 step 6700/11250 loss 40.3368 lr 4.12e-05 1.29s/step
+2026-11-10 14:38:41,311 INFO epoch 17 step 6750/11250 loss 40.4379 lr 4.08e-05 1.27s/step
+2026-11-10 14:40:32,485 INFO EPOCH {"epoch": 17, "step": 6750, "train_loss": 40.2137425181071, "epoch_min": 7.923650801181793, "val_f1": 0.4574436723520741, "val_precision": 0.5305783509183275, "val_recall": 0.4020282774446665, "val_matched_iou": 0.7719923544650468, "val_field_iou": 0.6602037246868219, "val_tp": 5431, "val_fp": 4805, "val_fn": 8078, "val_class_acc": 0.7958018781071626, "train_f1": 0.43072403335860504, "train_precision": 0.47373358348968103, "train_recall": 0.394874022589053, "train_matched_iou": 0.7615069989114964, "train_field_iou": 0.6293731321225989, "train_tp": 4545, "train_fp": 5049, "train_fn": 6965, "train_class_acc": 0.7997799779977998}
+2026-11-10 14:41:41,785 INFO epoch 18 step 6800/11250 loss 40.1149 lr 4.03e-05 1.38s/step
+2026-11-10 14:42:40,514 INFO epoch 18 step 6850/11250 loss 40.4208 lr 3.99e-05 1.28s/step
+2026-11-10 14:43:36,715 INFO epoch 18 step 6900/11250 loss 40.1640 lr 3.94e-05 1.23s/step
+2026-11-10 14:44:34,243 INFO epoch 18 step 6950/11250 loss 39.6783 lr 3.90e-05 1.21s/step
+2026-11-10 14:45:32,484 INFO epoch 18 step 7000/11250 loss 40.6510 lr 3.85e-05 1.20s/step
+2026-11-10 14:46:34,552 INFO epoch 18 step 7050/11250 loss 40.1304 lr 3.81e-05 1.21s/step
+2026-11-10 14:47:33,595 INFO epoch 18 step 7100/11250 loss 39.9357 lr 3.76e-05 1.20s/step
+2026-11-10 14:49:50,074 INFO EPOCH {"epoch": 18, "step": 7125, "train_loss": 40.12676160685221, "epoch_min": 7.448866748809815, "val_f1": 0.4625260383454491, "val_precision": 0.5432394647493509, "val_recall": 0.4026944999629876, "val_matched_iou": 0.7754620217662803, "val_field_iou": 0.6681944857430818, "val_tp": 5440, "val_fp": 4574, "val_fn": 8069, "val_class_acc": 0.7919117647058823, "train_f1": 0.4384641260992839, "train_precision": 0.4905903860630175, "train_recall": 0.39635099913119026, "train_matched_iou": 0.7650158407704788, "train_field_iou": 0.6259573541866762, "train_tp": 4562, "train_fp": 4737, "train_fn": 6948, "train_class_acc": 0.7985532661113547}
+2026-11-10 14:50:33,773 INFO epoch 19 step 7150/11250 loss 39.6235 lr 3.72e-05 1.73s/step
+2026-11-10 14:51:37,733 INFO epoch 19 step 7200/11250 loss 39.3480 lr 3.67e-05 1.43s/step
+2026-11-10 14:52:42,595 INFO epoch 19 step 7250/11250 loss 39.9131 lr 3.63e-05 1.38s/step
+2026-11-10 14:53:44,952 INFO epoch 19 step 7300/11250 loss 39.7885 lr 3.58e-05 1.34s/step
+2026-11-10 14:54:51,395 INFO epoch 19 step 7350/11250 loss 40.6059 lr 3.54e-05 1.34s/step
+2026-11-10 14:55:56,242 INFO epoch 19 step 7400/11250 loss 39.4651 lr 3.49e-05 1.33s/step
+2026-11-10 14:56:53,235 INFO epoch 19 step 7450/11250 loss 39.5976 lr 3.45e-05 1.30s/step
+2026-11-10 14:57:42,835 INFO epoch 19 step 7500/11250 loss 40.3211 lr 3.40e-05 1.26s/step
+2026-11-10 14:59:33,585 INFO EPOCH {"epoch": 19, "step": 7500, "train_loss": 39.846815053304034, "epoch_min": 7.87395977973938, "val_f1": 0.45966666666666667, "val_precision": 0.5257840053379087, "val_recall": 0.4083203790065882, "val_matched_iou": 0.7709389858923429, "val_field_iou": 0.6644470775208339, "val_tp": 5516, "val_fp": 4975, "val_fn": 7993, "val_class_acc": 0.7828136330674402, "train_f1": 0.43363459991482517, "train_precision": 0.47615088849631093, "train_recall": 0.39808861859252825, "train_matched_iou": 0.7612847219957766, "train_field_iou": 0.6264706540607418, "train_tp": 4582, "train_fp": 5041, "train_fn": 6928, "train_class_acc": 0.7928852029681361}
+2026-11-10 15:00:45,337 INFO epoch 20 step 7550/11250 loss 40.2134 lr 3.36e-05 1.43s/step
+2026-11-10 15:01:46,736 INFO epoch 20 step 7600/11250 loss 40.0459 lr 3.31e-05 1.33s/step
+2026-11-10 15:02:42,897 INFO epoch 20 step 7650/11250 loss 39.7758 lr 3.26e-05 1.26s/step
+2026-11-10 15:03:39,054 INFO epoch 20 step 7700/11250 loss 39.7515 lr 3.22e-05 1.23s/step
+2026-11-10 15:04:33,726 INFO epoch 20 step 7750/11250 loss 39.6969 lr 3.17e-05 1.20s/step
+2026-11-10 15:05:28,919 INFO epoch 20 step 7800/11250 loss 39.9267 lr 3.13e-05 1.18s/step
+2026-11-10 15:06:22,692 INFO epoch 20 step 7850/11250 loss 39.6708 lr 3.08e-05 1.17s/step
+2026-11-10 15:08:20,296 INFO EPOCH {"epoch": 20, "step": 7875, "train_loss": 39.83129950968424, "epoch_min": 7.192445639769236, "val_f1": 0.46816220880069026, "val_precision": 0.5610588356943439, "val_recall": 0.401658153823377, "val_matched_iou": 0.7787974817333978, "val_field_iou": 0.6649314292236057, "val_tp": 5426, "val_fp": 4245, "val_fn": 8083, "val_class_acc": 0.7967194987099152, "train_f1": 0.4444120363618686, "train_precision": 0.5044697053305375, "train_recall": 0.39713292788879234, "train_matched_iou": 0.7664398610105582, "train_field_iou": 0.6379300939629353, "train_tp": 4571, "train_fp": 4490, "train_fn": 6939, "train_class_acc": 0.8024502297090352}
+2026-11-10 15:08:20,691 INFO new best val_f1 0.4682 at epoch 20
+2026-11-10 15:08:57,547 INFO epoch 21 step 7900/11250 loss 39.4184 lr 3.04e-05 1.47s/step
+2026-11-10 15:09:52,856 INFO epoch 21 step 7950/11250 loss 39.6499 lr 2.99e-05 1.23s/step
+2026-11-10 15:10:47,991 INFO epoch 21 step 8000/11250 loss 39.3217 lr 2.95e-05 1.18s/step
+2026-11-10 15:11:43,404 INFO epoch 21 step 8050/11250 loss 39.7561 lr 2.90e-05 1.16s/step
+2026-11-10 15:12:37,620 INFO epoch 21 step 8100/11250 loss 39.6401 lr 2.86e-05 1.14s/step
+2026-11-10 15:13:33,279 INFO epoch 21 step 8150/11250 loss 39.7291 lr 2.81e-05 1.14s/step
+2026-11-10 15:14:28,500 INFO epoch 21 step 8200/11250 loss 39.6477 lr 2.77e-05 1.13s/step
+2026-11-10 15:15:17,305 INFO epoch 21 step 8250/11250 loss 39.7560 lr 2.72e-05 1.11s/step
+2026-11-10 15:16:53,288 INFO EPOCH {"epoch": 21, "step": 8250, "train_loss": 39.627967844645184, "epoch_min": 6.9435288866360985, "val_f1": 0.4669769030440166, "val_precision": 0.5516441396005649, "val_recall": 0.4048412169664668, "val_matched_iou": 0.7774033853574637, "val_field_iou": 0.6810383400463981, "val_tp": 5469, "val_fp": 4445, "val_fn": 8040, "val_class_acc": 0.7926494788809655, "train_f1": 0.44631761475844134, "train_precision": 0.5008107231650633, "train_recall": 0.40251954821894004, "train_matched_iou": 0.7656748266913026, "train_field_iou": 0.6442238883137842, "train_tp": 4633, "train_fp": 4618, "train_fn": 6877, "train_class_acc": 0.7992661342542628}
+2026-11-10 15:17:57,939 INFO epoch 22 step 8300/11250 loss 40.4162 lr 2.68e-05 1.29s/step
+2026-11-10 15:18:52,698 INFO epoch 22 step 8350/11250 loss 39.6516 lr 2.63e-05 1.19s/step
+2026-11-10 15:19:48,196 INFO epoch 22 step 8400/11250 loss 38.6870 lr 2.59e-05 1.16s/step
+2026-11-10 15:20:42,833 INFO epoch 22 step 8450/11250 loss 38.9926 lr 2.54e-05 1.15s/step
+2026-11-10 15:21:37,780 INFO epoch 22 step 8500/11250 loss 39.4910 lr 2.50e-05 1.14s/step
+2026-11-10 15:22:33,131 INFO epoch 22 step 8550/11250 loss 39.8489 lr 2.45e-05 1.13s/step
+2026-11-10 15:23:27,349 INFO epoch 22 step 8600/11250 loss 39.8714 lr 2.41e-05 1.13s/step
+2026-11-10 15:25:25,505 INFO EPOCH {"epoch": 22, "step": 8625, "train_loss": 39.50051048278809, "epoch_min": 6.937929928302765, "val_f1": 0.47272256058053647, "val_precision": 0.5675171126322339, "val_recall": 0.4050632911392405, "val_matched_iou": 0.7782939754136358, "val_field_iou": 0.6821249677858366, "val_tp": 5472, "val_fp": 4170, "val_fn": 8037, "val_class_acc": 0.7942251461988304, "train_f1": 0.45210051040439736, "train_precision": 0.5195127453191969, "train_recall": 0.4001737619461338, "train_matched_iou": 0.7660597038904219, "train_field_iou": 0.6473197105302761, "train_tp": 4606, "train_fp": 4260, "train_fn": 6904, "train_class_acc": 0.798523664785063}
+2026-11-10 15:25:25,969 INFO new best val_f1 0.4727 at epoch 22
+2026-11-10 15:26:01,066 INFO epoch 23 step 8650/11250 loss 39.8515 lr 2.36e-05 1.40s/step
+2026-11-10 15:26:55,226 INFO epoch 23 step 8700/11250 loss 39.4134 lr 2.32e-05 1.19s/step
+2026-11-10 15:27:50,186 INFO epoch 23 step 8750/11250 loss 39.7029 lr 2.27e-05 1.15s/step
+2026-11-10 15:28:44,933 INFO epoch 23 step 8800/11250 loss 39.3463 lr 2.22e-05 1.14s/step
+2026-11-10 15:29:40,763 INFO epoch 23 step 8850/11250 loss 39.5434 lr 2.18e-05 1.13s/step
+2026-11-10 15:30:35,997 INFO epoch 23 step 8900/11250 loss 39.4820 lr 2.13e-05 1.13s/step
+2026-11-10 15:31:30,329 INFO epoch 23 step 8950/11250 loss 39.4019 lr 2.09e-05 1.12s/step
+2026-11-10 15:32:19,293 INFO epoch 23 step 9000/11250 loss 39.4273 lr 2.04e-05 1.10s/step
+2026-11-10 15:33:54,644 INFO EPOCH {"epoch": 23, "step": 9000, "train_loss": 39.499074086507164, "epoch_min": 6.888711361090342, "val_f1": 0.47073889102317845, "val_precision": 0.5559588626739262, "val_recall": 0.4081723295580724, "val_matched_iou": 0.7770180699114606, "val_field_iou": 0.6788184789781996, "val_tp": 5514, "val_fp": 4404, "val_fn": 7995, "val_class_acc": 0.7859992745738121, "train_f1": 0.4503662297609869, "train_precision": 0.5056264877732093, "train_recall": 0.40599478714161596, "train_matched_iou": 0.766138382800259, "train_field_iou": 0.6472589395308685, "train_tp": 4673, "train_fp": 4569, "train_fn": 6837, "train_class_acc": 0.7988444254226407}
+2026-11-10 15:34:58,271 INFO epoch 24 step 9050/11250 loss 39.6656 lr 2.00e-05 1.27s/step
+2026-11-10 15:35:53,370 INFO epoch 24 step 9100/11250 loss 39.7548 lr 1.95e-05 1.19s/step
+2026-11-10 15:36:48,432 INFO epoch 24 step 9150/11250 loss 38.9250 lr 1.91e-05 1.16s/step
+2026-11-10 15:37:43,874 INFO epoch 24 step 9200/11250 loss 40.2768 lr 1.86e-05 1.15s/step
+2026-11-10 15:38:39,479 INFO epoch 24 step 9250/11250 loss 38.8578 lr 1.82e-05 1.14s/step
+2026-11-10 15:39:33,517 INFO epoch 24 step 9300/11250 loss 39.1757 lr 1.77e-05 1.13s/step
+2026-11-10 15:40:26,767 INFO epoch 24 step 9350/11250 loss 39.3788 lr 1.73e-05 1.12s/step
+2026-11-10 15:42:25,869 INFO EPOCH {"epoch": 24, "step": 9375, "train_loss": 39.33292730204264, "epoch_min": 6.9092003067334495, "val_f1": 0.4713292218868914, "val_precision": 0.5760102629890955, "val_recall": 0.3988452143015767, "val_matched_iou": 0.7810372395989853, "val_field_iou": 0.6711055073003421, "val_tp": 5388, "val_fp": 3966, "val_fn": 8121, "val_class_acc": 0.7941722345953972, "train_f1": 0.45386830867017575, "train_precision": 0.5296708391284191, "train_recall": 0.3970460469157255, "train_matched_iou": 0.7686693762963129, "train_field_iou": 0.6371733420443828, "train_tp": 4570, "train_fp": 4058, "train_fn": 6940, "train_class_acc": 0.8063457330415755}
+2026-11-10 15:43:02,196 INFO epoch 25 step 9400/11250 loss 38.9498 lr 1.68e-05 1.44s/step
+2026-11-10 15:43:55,721 INFO epoch 25 step 9450/11250 loss 39.3160 lr 1.64e-05 1.20s/step
+2026-11-10 15:44:52,389 INFO epoch 25 step 9500/11250 loss 39.4901 lr 1.59e-05 1.17s/step
+2026-11-10 15:45:47,468 INFO epoch 25 step 9550/11250 loss 39.6052 lr 1.55e-05 1.15s/step
+2026-11-10 15:46:43,370 INFO epoch 25 step 9600/11250 loss 39.1597 lr 1.50e-05 1.14s/step
+2026-11-10 15:47:38,972 INFO epoch 25 step 9650/11250 loss 38.2381 lr 1.46e-05 1.14s/step
+2026-11-10 15:48:34,721 INFO epoch 25 step 9700/11250 loss 40.2296 lr 1.41e-05 1.13s/step
+2026-11-10 15:49:22,891 INFO epoch 25 step 9750/11250 loss 38.9253 lr 1.37e-05 1.11s/step
+2026-11-10 15:50:59,729 INFO EPOCH {"epoch": 25, "step": 9750, "train_loss": 39.258531733194985, "epoch_min": 6.946742955843607, "val_f1": 0.4628142005700959, "val_precision": 0.5555209953343702, "val_recall": 0.39662447257383965, "val_matched_iou": 0.7793453454665469, "val_field_iou": 0.6528889266803818, "val_tp": 5358, "val_fp": 4287, "val_fn": 8151, "val_class_acc": 0.7989921612541994, "train_f1": 0.4426052889324192, "train_precision": 0.5071829405162739, "train_recall": 0.39261511728931364, "train_matched_iou": 0.7664376925228263, "train_field_iou": 0.620951347092161, "train_tp": 4519, "train_fp": 4391, "train_fn": 6991, "train_class_acc": 0.802832485063067}
+2026-11-10 15:52:06,200 INFO epoch 26 step 9800/11250 loss 39.0461 lr 1.32e-05 1.32s/step
+2026-11-10 15:53:02,803 INFO epoch 26 step 9850/11250 loss 38.9971 lr 1.28e-05 1.23s/step
+2026-11-10 15:53:59,443 INFO epoch 26 step 9900/11250 loss 39.2133 lr 1.23e-05 1.20s/step
+2026-11-10 15:54:54,241 INFO epoch 26 step 9950/11250 loss 39.0019 lr 1.19e-05 1.17s/step
+2026-11-10 15:55:50,368 INFO epoch 26 step 10000/11250 loss 39.5771 lr 1.14e-05 1.16s/step
+2026-11-10 15:56:48,427 INFO epoch 26 step 10050/11250 loss 39.2365 lr 1.09e-05 1.16s/step
+2026-11-10 15:57:43,820 INFO epoch 26 step 10100/11250 loss 38.8603 lr 1.05e-05 1.15s/step
+2026-11-10 15:59:49,873 INFO EPOCH {"epoch": 26, "step": 10125, "train_loss": 39.13536033121745, "epoch_min": 7.1240776658058165, "val_f1": 0.46985357450473725, "val_precision": 0.5617341159509834, "val_recall": 0.4038048708268562, "val_matched_iou": 0.7795279525572021, "val_field_iou": 0.6685063102437051, "val_tp": 5455, "val_fp": 4256, "val_fn": 8054, "val_class_acc": 0.7978001833180568, "train_f1": 0.44914224619721044, "train_precision": 0.5096503805007169, "train_recall": 0.40147697654213726, "train_matched_iou": 0.7675986962026642, "train_field_iou": 0.6362278476561202, "train_tp": 4621, "train_fp": 4446, "train_fn": 6889, "train_class_acc": 0.8028565245617831}
+2026-11-10 16:00:27,768 INFO epoch 27 step 10150/11250 loss 38.3869 lr 1.00e-05 1.50s/step
+2026-11-10 16:01:25,076 INFO epoch 27 step 10200/11250 loss 39.2446 lr 9.59e-06 1.27s/step
+2026-11-10 16:02:23,779 INFO epoch 27 step 10250/11250 loss 38.9874 lr 9.14e-06 1.23s/step
+2026-11-10 16:03:20,259 INFO epoch 27 step 10300/11250 loss 38.6143 lr 8.69e-06 1.20s/step
+2026-11-10 16:04:16,578 INFO epoch 27 step 10350/11250 loss 39.7320 lr 8.24e-06 1.18s/step
+2026-11-10 16:05:13,401 INFO epoch 27 step 10400/11250 loss 39.5305 lr 7.78e-06 1.18s/step
+2026-11-10 16:06:08,649 INFO epoch 27 step 10450/11250 loss 39.2023 lr 7.33e-06 1.16s/step
+2026-11-10 16:06:58,230 INFO epoch 27 step 10500/11250 loss 38.4868 lr 6.88e-06 1.14s/step
+2026-11-10 16:08:35,367 INFO EPOCH {"epoch": 27, "step": 10500, "train_loss": 39.06553062947591, "epoch_min": 7.13460910320282, "val_f1": 0.4663320062316081, "val_precision": 0.5613084696322533, "val_recall": 0.3988452143015767, "val_matched_iou": 0.7804783864741215, "val_field_iou": 0.6645304782052183, "val_tp": 5388, "val_fp": 4211, "val_fn": 8121, "val_class_acc": 0.7938010393466963, "train_f1": 0.447829695815634, "train_precision": 0.5112027644632705, "train_recall": 0.3984361424847958, "train_matched_iou": 0.7679347286015368, "train_field_iou": 0.6353803477891539, "train_tp": 4586, "train_fp": 4385, "train_fn": 6924, "train_class_acc": 0.8068033144352377}
+2026-11-10 16:09:37,848 INFO epoch 28 step 10550/11250 loss 39.3261 lr 6.43e-06 1.24s/step
+2026-11-10 16:10:32,233 INFO epoch 28 step 10600/11250 loss 39.3655 lr 5.98e-06 1.17s/step
+2026-11-10 16:11:25,900 INFO epoch 28 step 10650/11250 loss 39.1001 lr 5.52e-06 1.13s/step
+2026-11-10 16:12:19,953 INFO epoch 28 step 10700/11250 loss 38.7009 lr 5.07e-06 1.12s/step
+2026-11-10 16:13:13,862 INFO epoch 28 step 10750/11250 loss 38.7842 lr 4.62e-06 1.11s/step
+2026-11-10 16:14:06,914 INFO epoch 28 step 10800/11250 loss 38.7089 lr 4.17e-06 1.10s/step
+2026-11-10 16:14:58,577 INFO epoch 28 step 10850/11250 loss 39.1502 lr 3.72e-06 1.09s/step
+2026-11-10 16:16:53,511 INFO EPOCH {"epoch": 28, "step": 10875, "train_loss": 38.97918058776855, "epoch_min": 6.755600718657176, "val_f1": 0.4711906708550282, "val_precision": 0.5626927029804728, "val_recall": 0.4052853653120142, "val_matched_iou": 0.7808665687240409, "val_field_iou": 0.6781763514755087, "val_tp": 5475, "val_fp": 4255, "val_fn": 8034, "val_class_acc": 0.7972602739726027, "train_f1": 0.453646416914308, "train_precision": 0.5163579904624598, "train_recall": 0.4045178105994787, "train_matched_iou": 0.7674082198969474, "train_field_iou": 0.6460654934901354, "train_tp": 4656, "train_fp": 4361, "train_fn": 6854, "train_class_acc": 0.8041237113402062}
+2026-11-10 16:17:28,695 INFO epoch 29 step 10900/11250 loss 38.2864 lr 3.26e-06 1.40s/step
+2026-11-10 16:18:22,374 INFO epoch 29 step 10950/11250 loss 39.2658 lr 2.81e-06 1.18s/step
+2026-11-10 16:19:16,588 INFO epoch 29 step 11000/11250 loss 38.8308 lr 2.36e-06 1.14s/step
+2026-11-10 16:20:09,635 INFO epoch 29 step 11050/11250 loss 39.0199 lr 1.91e-06 1.12s/step
+2026-11-10 16:21:03,539 INFO epoch 29 step 11100/11250 loss 39.1494 lr 1.46e-06 1.11s/step
+2026-11-10 16:21:57,112 INFO epoch 29 step 11150/11250 loss 38.9091 lr 1.00e-06 1.10s/step
+2026-11-10 16:22:51,720 INFO epoch 29 step 11200/11250 loss 39.1863 lr 5.52e-07 1.10s/step
+2026-11-10 16:23:39,796 INFO epoch 29 step 11250/11250 loss 38.7207 lr 1.00e-07 1.08s/step
+2026-11-10 16:25:14,336 INFO EPOCH {"epoch": 29, "step": 11250, "train_loss": 38.96335992431641, "epoch_min": 6.767876513799032, "val_f1": 0.4683850877951734, "val_precision": 0.5632996983251847, "val_recall": 0.4008438818565401, "val_matched_iou": 0.7810129889409237, "val_field_iou": 0.6625171487719232, "val_tp": 5415, "val_fp": 4198, "val_fn": 8094, "val_class_acc": 0.8009233610341644, "train_f1": 0.45048391827158074, "train_precision": 0.5149754135002235, "train_recall": 0.4003475238922676, "train_matched_iou": 0.7673588418151511, "train_field_iou": 0.631746171070017, "train_tp": 4608, "train_fp": 4340, "train_fn": 6902, "train_class_acc": 0.8051215277777778}
+2026-11-10 16:25:14,535 INFO TRAINING DONE best val_f1 0.4727

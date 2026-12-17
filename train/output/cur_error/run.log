@@ -1,0 +1,206 @@
+Tue Nov 10 11:42:54 AM CET 2026 start on GPU GPU-a4f36fbb-4b66-d223-4d8e-bee89d31aae9
+2026-11-10 11:43:40,114 INFO train 3000 tiles (train_3000, hist_aug), val 415 tiles (hist_fixed), train probe 400, device cuda, classes field_hedge (2)
+2026-11-10 11:43:40,150 INFO Creating backbone-agnostic Mask2Former model...
+2026-11-10 11:43:40,150 INFO   - Mask2Former base: facebook/mask2former-swin-small-coco-instance
+2026-11-10 11:43:40,150 INFO   - Backbone: facebook/dinov2-base (kind=vit)
+2026-11-10 11:43:40,150 INFO   - Expected channels: [96, 192, 384, 768]
+2026-11-10 11:43:40,150 INFO   - Freeze backbone: True
+Loading weights:   0%|          | 0/782 [00:00<?, ?it/s]Loading weights: 100%|██████████| 782/782 [00:00<00:00, 11013.51it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-small-coco-instance
+Key                    | Status   |                                                                                        
+-----------------------+----------+----------------------------------------------------------------------------------------
+class_predictor.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+class_predictor.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([3, 256])
+criterion.empty_weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 10385.63it/s]
+2026-11-10 11:43:41,523 INFO   - Resolved layers_to_extract: [2, 5, 8, 11]
+2026-11-10 11:43:41,525 INFO Backbone weights frozen.
+2026-11-10 11:43:41,525 INFO Successfully created backbone-agnostic Mask2Former model.
+2026-11-10 11:43:42,055 INFO trainable params 21.0M / total 107.6M
+2026-11-10 11:43:42,058 INFO curriculum epoch 0: easiest 30 % of 3000 tiles
+2026-11-10 11:45:24,790 INFO epoch 0 step 50/5625 loss 55.4258 lr 2.50e-05 2.05s/step
+2026-11-10 11:46:47,751 INFO epoch 0 step 100/5625 loss 38.8013 lr 5.00e-05 1.86s/step
+2026-11-10 11:48:07,029 INFO epoch 0 step 150/5625 loss 34.3273 lr 7.50e-05 1.77s/step
+2026-11-10 11:49:26,758 INFO epoch 0 step 200/5625 loss 32.9140 lr 1.00e-04 1.72s/step
+2026-11-10 11:50:41,376 INFO epoch 0 step 250/5625 loss 32.1367 lr 9.91e-05 1.68s/step
+2026-11-10 11:51:58,757 INFO epoch 0 step 300/5625 loss 31.4486 lr 9.82e-05 1.66s/step
+2026-11-10 11:53:17,148 INFO epoch 0 step 350/5625 loss 30.4571 lr 9.72e-05 1.64s/step
+2026-11-10 11:56:04,470 INFO EPOCH {"epoch": 0, "step": 375, "train_loss": 36.096117380778, "epoch_min": 10.099879264831543, "curriculum_frac": 0.3, "val_f1": 0.4530092399900108, "val_precision": 0.5396667988893297, "val_recall": 0.39033137283029695, "val_matched_iou": 0.7625091517914734, "val_field_iou": 0.7413942886570639, "val_tp": 5442, "val_fp": 4642, "val_fn": 8500, "val_class_acc": 0.99797868430724, "train_f1": 0.4204271123491179, "train_precision": 0.4811390925512698, "train_recall": 0.3733201418088878, "train_matched_iou": 0.7498068453012877, "train_field_iou": 0.7195631599474077, "train_tp": 4528, "train_fp": 4883, "train_fn": 7601, "train_class_acc": 0.9980123674911661}
+2026-11-10 11:56:05,002 INFO new best val_f1 0.4530 at epoch 0
+2026-11-10 11:56:05,004 INFO curriculum epoch 1: easiest 36 % of 3000 tiles
+2026-11-10 11:56:59,330 INFO epoch 1 step 400/5625 loss 31.3981 lr 9.63e-05 2.17s/step
+2026-11-10 11:58:17,014 INFO epoch 1 step 450/5625 loss 30.5242 lr 9.54e-05 1.76s/step
+2026-11-10 11:59:40,420 INFO epoch 1 step 500/5625 loss 30.1841 lr 9.45e-05 1.72s/step
+2026-11-10 12:01:00,523 INFO epoch 1 step 550/5625 loss 30.3448 lr 9.36e-05 1.69s/step
+2026-11-10 12:02:23,462 INFO epoch 1 step 600/5625 loss 30.1687 lr 9.26e-05 1.68s/step
+2026-11-10 12:03:44,040 INFO epoch 1 step 650/5625 loss 29.6820 lr 9.17e-05 1.67s/step
+2026-11-10 12:05:01,238 INFO epoch 1 step 700/5625 loss 29.7495 lr 9.08e-05 1.65s/step
+2026-11-10 12:06:10,467 INFO epoch 1 step 750/5625 loss 29.6695 lr 8.99e-05 1.61s/step
+2026-11-10 12:08:18,477 INFO EPOCH {"epoch": 1, "step": 750, "train_loss": 30.13623484802246, "epoch_min": 10.091075940926869, "curriculum_frac": 0.35833333333333334, "val_f1": 0.4527338189734572, "val_precision": 0.543744971842317, "val_recall": 0.38782097260077464, "val_matched_iou": 0.7724596126956483, "val_field_iou": 0.7248947975408587, "val_tp": 5407, "val_fp": 4537, "val_fn": 8535, "val_class_acc": 0.9983354910301461, "train_f1": 0.4207228690325899, "train_precision": 0.48595809030028086, "train_recall": 0.37092917800313296, "train_matched_iou": 0.7606019738919179, "train_field_iou": 0.7026404732040474, "train_tp": 4499, "train_fp": 4759, "train_fn": 7630, "train_class_acc": 0.9984440986885975}
+2026-11-10 12:08:19,379 INFO curriculum epoch 2: easiest 42 % of 3000 tiles
+2026-11-10 12:09:44,479 INFO epoch 2 step 800/5625 loss 29.9588 lr 8.90e-05 1.70s/step
+2026-11-10 12:10:59,406 INFO epoch 2 step 850/5625 loss 30.4088 lr 8.80e-05 1.60s/step
+2026-11-10 12:12:12,344 INFO epoch 2 step 900/5625 loss 30.1834 lr 8.71e-05 1.55s/step
+2026-11-10 12:13:25,556 INFO epoch 2 step 950/5625 loss 29.9982 lr 8.62e-05 1.53s/step
+2026-11-10 12:14:41,066 INFO epoch 2 step 1000/5625 loss 29.9567 lr 8.53e-05 1.53s/step
+2026-11-10 12:15:56,250 INFO epoch 2 step 1050/5625 loss 29.9210 lr 8.43e-05 1.52s/step
+2026-11-10 12:17:10,699 INFO epoch 2 step 1100/5625 loss 29.7040 lr 8.34e-05 1.52s/step
+2026-11-10 12:20:01,450 INFO EPOCH {"epoch": 2, "step": 1125, "train_loss": 29.992560521443686, "epoch_min": 9.391751058896382, "curriculum_frac": 0.41666666666666663, "val_f1": 0.4508604980765337, "val_precision": 0.5177159862363991, "val_recall": 0.39929708793573376, "val_matched_iou": 0.7677463566166028, "val_field_iou": 0.7061457721284106, "val_tp": 5567, "val_fp": 5186, "val_fn": 8375, "val_class_acc": 0.9971259206035566, "train_f1": 0.41477529613889147, "train_precision": 0.45920512563820204, "train_recall": 0.378184516448182, "train_matched_iou": 0.7538945036837891, "train_field_iou": 0.6647117284648493, "train_tp": 4587, "train_fp": 5402, "train_fn": 7542, "train_class_acc": 0.9962938739917158}
+2026-11-10 12:20:02,045 INFO curriculum epoch 3: easiest 48 % of 3000 tiles
+2026-11-10 12:20:43,734 INFO epoch 3 step 1150/5625 loss 30.4391 lr 8.25e-05 1.67s/step
+2026-11-10 12:22:00,168 INFO epoch 3 step 1200/5625 loss 30.1615 lr 8.16e-05 1.57s/step
+2026-11-10 12:23:16,810 INFO epoch 3 step 1250/5625 loss 29.9736 lr 8.07e-05 1.56s/step
+2026-11-10 12:24:30,149 INFO epoch 3 step 1300/5625 loss 29.9803 lr 7.97e-05 1.53s/step
+2026-11-10 12:25:44,147 INFO epoch 3 step 1350/5625 loss 29.9500 lr 7.88e-05 1.52s/step
+2026-11-10 12:26:59,889 INFO epoch 3 step 1400/5625 loss 29.9805 lr 7.79e-05 1.52s/step
+2026-11-10 12:28:12,866 INFO epoch 3 step 1450/5625 loss 30.0547 lr 7.70e-05 1.51s/step
+2026-11-10 12:29:22,912 INFO epoch 3 step 1500/5625 loss 29.9483 lr 7.61e-05 1.50s/step
+2026-11-10 12:31:46,708 INFO EPOCH {"epoch": 3, "step": 1500, "train_loss": 30.035808298746744, "epoch_min": 9.347968796888987, "curriculum_frac": 0.475, "val_f1": 0.462478972633652, "val_precision": 0.5403125299587768, "val_recall": 0.4042461626739349, "val_matched_iou": 0.7704424402069274, "val_field_iou": 0.7163945376725235, "val_tp": 5636, "val_fp": 4795, "val_fn": 8306, "val_class_acc": 0.9989354151880766, "train_f1": 0.4285976842492189, "train_precision": 0.4840685002594707, "train_recall": 0.3845329375876, "train_matched_iou": 0.7609581804392074, "train_field_iou": 0.6902001499566409, "train_tp": 4664, "train_fp": 4971, "train_fn": 7465, "train_class_acc": 0.9982847341337907}
+2026-11-10 12:31:47,475 INFO new best val_f1 0.4625 at epoch 3
+2026-11-10 12:31:47,479 INFO curriculum epoch 4: easiest 53 % of 3000 tiles
+2026-11-10 12:33:14,231 INFO epoch 4 step 1550/5625 loss 30.5446 lr 7.51e-05 1.74s/step
+2026-11-10 12:34:32,766 INFO epoch 4 step 1600/5625 loss 30.1235 lr 7.42e-05 1.65s/step
+2026-11-10 12:35:52,294 INFO epoch 4 step 1650/5625 loss 31.1778 lr 7.33e-05 1.63s/step
+2026-11-10 12:37:09,327 INFO epoch 4 step 1700/5625 loss 30.6066 lr 7.24e-05 1.61s/step
+2026-11-10 12:38:25,993 INFO epoch 4 step 1750/5625 loss 30.5635 lr 7.15e-05 1.59s/step
+2026-11-10 12:39:42,573 INFO epoch 4 step 1800/5625 loss 30.3754 lr 7.05e-05 1.58s/step
+2026-11-10 12:41:01,987 INFO epoch 4 step 1850/5625 loss 29.9439 lr 6.96e-05 1.58s/step
+2026-11-10 12:44:20,163 INFO EPOCH {"epoch": 4, "step": 1875, "train_loss": 30.47685503133138, "epoch_min": 9.75986431837082, "curriculum_frac": 0.5333333333333333, "val_f1": 0.4525247644358541, "val_precision": 0.5158832170400294, "val_recall": 0.40302682541959545, "val_matched_iou": 0.7730710364801788, "val_field_iou": 0.7060385857140167, "val_tp": 5619, "val_fp": 5273, "val_fn": 8323, "val_class_acc": 0.9983982915109451, "train_f1": 0.41962458855973667, "train_precision": 0.4556167294504008, "train_recall": 0.3889026300601863, "train_matched_iou": 0.7600130562039507, "train_field_iou": 0.6807048239944195, "train_tp": 4717, "train_fp": 5636, "train_fn": 7412, "train_class_acc": 0.9974560101759593}
+2026-11-10 12:44:20,531 INFO curriculum epoch 5: easiest 59 % of 3000 tiles
+2026-11-10 12:45:10,840 INFO epoch 5 step 1900/5625 loss 30.2800 lr 6.87e-05 2.01s/step
+2026-11-10 12:46:31,695 INFO epoch 5 step 1950/5625 loss 30.8747 lr 6.78e-05 1.75s/step
+2026-11-10 12:47:49,889 INFO epoch 5 step 2000/5625 loss 30.2850 lr 6.69e-05 1.67s/step
+2026-11-10 12:49:14,189 INFO epoch 5 step 2050/5625 loss 31.0445 lr 6.59e-05 1.68s/step
+2026-11-10 12:50:38,547 INFO epoch 5 step 2100/5625 loss 30.5233 lr 6.50e-05 1.68s/step
+2026-11-10 12:52:07,925 INFO epoch 5 step 2150/5625 loss 30.6899 lr 6.41e-05 1.70s/step
+2026-11-10 12:53:28,993 INFO epoch 5 step 2200/5625 loss 30.3998 lr 6.32e-05 1.69s/step
+2026-11-10 12:54:45,520 INFO epoch 5 step 2250/5625 loss 30.4672 lr 6.22e-05 1.67s/step
+2026-11-10 12:57:29,051 INFO EPOCH {"epoch": 5, "step": 2250, "train_loss": 30.589917994181317, "epoch_min": 10.41646551291148, "curriculum_frac": 0.5916666666666667, "val_f1": 0.4614946503396932, "val_precision": 0.5331328132343265, "val_recall": 0.40682828862430065, "val_matched_iou": 0.7734112448782662, "val_field_iou": 0.713625664532713, "val_tp": 5672, "val_fp": 4967, "val_fn": 8270, "val_class_acc": 0.9984132581100141, "train_f1": 0.426223553981658, "train_precision": 0.4742851369101748, "train_recall": 0.3870063484211394, "train_matched_iou": 0.7608030571933999, "train_field_iou": 0.6797006615712415, "train_tp": 4694, "train_fp": 5203, "train_fn": 7435, "train_class_acc": 0.9976565828717512}
+2026-11-10 12:57:29,421 INFO curriculum epoch 6: easiest 65 % of 3000 tiles
+2026-11-10 12:59:01,009 INFO epoch 6 step 2300/5625 loss 31.0943 lr 6.13e-05 1.83s/step
+2026-11-10 13:00:21,681 INFO epoch 6 step 2350/5625 loss 30.8132 lr 6.04e-05 1.72s/step
+2026-11-10 13:01:48,141 INFO epoch 6 step 2400/5625 loss 30.8712 lr 5.95e-05 1.72s/step
+2026-11-10 13:03:12,895 INFO epoch 6 step 2450/5625 loss 31.2037 lr 5.86e-05 1.72s/step
+2026-11-10 13:04:33,050 INFO epoch 6 step 2500/5625 loss 31.3244 lr 5.76e-05 1.69s/step
+2026-11-10 13:05:57,735 INFO epoch 6 step 2550/5625 loss 30.8770 lr 5.67e-05 1.69s/step
+2026-11-10 13:07:28,162 INFO epoch 6 step 2600/5625 loss 31.3361 lr 5.58e-05 1.71s/step
+2026-11-10 13:10:47,440 INFO EPOCH {"epoch": 6, "step": 2625, "train_loss": 31.058591186523437, "epoch_min": 10.58878160715103, "curriculum_frac": 0.6499999999999999, "val_f1": 0.45659512398416335, "val_precision": 0.5449119665771411, "val_recall": 0.39291349878066273, "val_matched_iou": 0.7788870871429516, "val_field_iou": 0.6977123372007336, "val_tp": 5478, "val_fp": 4575, "val_fn": 8464, "val_class_acc": 0.9985396129974443, "train_f1": 0.4253237678188764, "train_precision": 0.48891506908000426, "train_recall": 0.3763706818369198, "train_matched_iou": 0.7662792834353092, "train_field_iou": 0.6616528143208666, "train_tp": 4565, "train_fp": 4772, "train_fn": 7564, "train_class_acc": 0.9971522453450165}
+2026-11-10 13:10:47,926 INFO curriculum epoch 7: easiest 71 % of 3000 tiles
+2026-11-10 13:11:37,525 INFO epoch 7 step 2650/5625 loss 30.9682 lr 5.49e-05 1.98s/step
+2026-11-10 13:12:59,564 INFO epoch 7 step 2700/5625 loss 31.1753 lr 5.40e-05 1.76s/step
+2026-11-10 13:14:37,768 INFO epoch 7 step 2750/5625 loss 31.7297 lr 5.30e-05 1.84s/step
+2026-11-10 13:16:33,701 INFO epoch 7 step 2800/5625 loss 31.6793 lr 5.21e-05 1.98s/step
+2026-11-10 13:18:31,508 INFO epoch 7 step 2850/5625 loss 30.8510 lr 5.12e-05 2.06s/step
+2026-11-10 13:20:24,614 INFO epoch 7 step 2900/5625 loss 30.8770 lr 5.03e-05 2.10s/step
+2026-11-10 13:22:18,078 INFO epoch 7 step 2950/5625 loss 31.0458 lr 4.94e-05 2.12s/step
+2026-11-10 13:24:10,540 INFO epoch 7 step 3000/5625 loss 31.0183 lr 4.84e-05 2.14s/step
+2026-11-10 13:28:21,921 INFO EPOCH {"epoch": 7, "step": 3000, "train_loss": 31.181411646525063, "epoch_min": 13.377050538857779, "curriculum_frac": 0.7083333333333333, "val_f1": 0.44626795013413284, "val_precision": 0.49587936173943536, "val_recall": 0.40568067709080474, "val_matched_iou": 0.7714419741198024, "val_field_iou": 0.6900682743231358, "val_tp": 5656, "val_fp": 5750, "val_fn": 8286, "val_class_acc": 0.9991159830268741, "train_f1": 0.4134527189342651, "train_precision": 0.439624744566227, "train_recall": 0.3902217825047407, "train_matched_iou": 0.7600457904262865, "train_field_iou": 0.6663077120652013, "train_tp": 4733, "train_fp": 6033, "train_fn": 7396, "train_class_acc": 0.9976758926684978}
+2026-11-10 13:28:22,189 INFO curriculum epoch 8: easiest 77 % of 3000 tiles
+2026-11-10 13:30:30,757 INFO epoch 8 step 3050/5625 loss 32.1596 lr 4.75e-05 2.57s/step
+2026-11-10 13:32:16,311 INFO epoch 8 step 3100/5625 loss 31.0742 lr 4.66e-05 2.34s/step
+2026-11-10 13:33:54,845 INFO epoch 8 step 3150/5625 loss 31.9696 lr 4.57e-05 2.22s/step
+2026-11-10 13:35:22,770 INFO epoch 8 step 3200/5625 loss 31.6232 lr 4.48e-05 2.10s/step
+2026-11-10 13:36:46,535 INFO epoch 8 step 3250/5625 loss 32.0779 lr 4.38e-05 2.02s/step
+2026-11-10 13:38:10,009 INFO epoch 8 step 3300/5625 loss 31.6589 lr 4.29e-05 1.96s/step
+2026-11-10 13:39:38,399 INFO epoch 8 step 3350/5625 loss 31.7257 lr 4.20e-05 1.93s/step
+2026-11-10 13:42:56,570 INFO EPOCH {"epoch": 8, "step": 3375, "train_loss": 31.74250336710612, "epoch_min": 11.881600499153137, "curriculum_frac": 0.7666666666666666, "val_f1": 0.4551588762115078, "val_precision": 0.5294453429740272, "val_recall": 0.3991536364940468, "val_matched_iou": 0.7774599139272276, "val_field_iou": 0.6911309682317878, "val_tp": 5565, "val_fp": 4946, "val_fn": 8377, "val_class_acc": 0.9982030548068284, "train_f1": 0.4295368984442328, "train_precision": 0.4774148013712442, "train_recall": 0.39038667656031, "train_matched_iou": 0.7640636921628579, "train_field_iou": 0.6734942350559682, "train_tp": 4735, "train_fp": 5183, "train_fn": 7394, "train_class_acc": 0.9974656810982049}
+2026-11-10 13:42:56,902 INFO curriculum epoch 9: easiest 82 % of 3000 tiles
+2026-11-10 13:43:47,894 INFO epoch 9 step 3400/5625 loss 31.9399 lr 4.11e-05 2.04s/step
+2026-11-10 13:45:16,952 INFO epoch 9 step 3450/5625 loss 32.5584 lr 4.02e-05 1.87s/step
+2026-11-10 13:46:39,541 INFO epoch 9 step 3500/5625 loss 31.5101 lr 3.92e-05 1.78s/step
+2026-11-10 13:48:00,103 INFO epoch 9 step 3550/5625 loss 31.8128 lr 3.83e-05 1.73s/step
+2026-11-10 13:49:26,488 INFO epoch 9 step 3600/5625 loss 32.2073 lr 3.74e-05 1.73s/step
+2026-11-10 13:50:53,696 INFO epoch 9 step 3650/5625 loss 32.1877 lr 3.65e-05 1.73s/step
+2026-11-10 13:52:18,274 INFO epoch 9 step 3700/5625 loss 31.6547 lr 3.55e-05 1.73s/step
+2026-11-10 13:53:34,001 INFO epoch 9 step 3750/5625 loss 31.5183 lr 3.46e-05 1.70s/step
+2026-11-10 13:56:17,785 INFO EPOCH {"epoch": 9, "step": 3750, "train_loss": 31.922570154825845, "epoch_min": 10.618332580725353, "curriculum_frac": 0.825, "val_f1": 0.45242890518005313, "val_precision": 0.515986769570011, "val_recall": 0.402811648257065, "val_matched_iou": 0.7720536860627673, "val_field_iou": 0.6712813363342324, "val_tp": 5616, "val_fp": 5268, "val_fn": 8326, "val_class_acc": 0.9976851851851852, "train_f1": 0.41718065611870925, "train_precision": 0.4555392874572962, "train_recall": 0.38478027867095393, "train_matched_iou": 0.760490076267196, "train_field_iou": 0.639943324931757, "train_tp": 4667, "train_fp": 5578, "train_fn": 7462, "train_class_acc": 0.9974287550889223}
+2026-11-10 13:56:18,151 INFO curriculum epoch 10: easiest 88 % of 3000 tiles
+2026-11-10 13:57:49,991 INFO epoch 10 step 3800/5625 loss 32.5335 lr 3.37e-05 1.84s/step
+2026-11-10 13:59:13,641 INFO epoch 10 step 3850/5625 loss 32.4922 lr 3.28e-05 1.75s/step
+2026-11-10 14:00:35,541 INFO epoch 10 step 3900/5625 loss 32.5368 lr 3.19e-05 1.72s/step
+2026-11-10 14:01:56,709 INFO epoch 10 step 3950/5625 loss 32.5956 lr 3.09e-05 1.69s/step
+2026-11-10 14:03:19,169 INFO epoch 10 step 4000/5625 loss 32.0403 lr 3.00e-05 1.68s/step
+2026-11-10 14:04:41,586 INFO epoch 10 step 4050/5625 loss 32.5459 lr 2.91e-05 1.68s/step
+2026-11-10 14:05:59,129 INFO epoch 10 step 4100/5625 loss 32.3393 lr 2.82e-05 1.66s/step
+2026-11-10 14:09:22,674 INFO EPOCH {"epoch": 10, "step": 4125, "train_loss": 32.441315592447914, "epoch_min": 10.28949277003606, "curriculum_frac": 0.8833333333333333, "val_f1": 0.4573062671177703, "val_precision": 0.5214954988058056, "val_recall": 0.40718691722851813, "val_matched_iou": 0.7761393643903932, "val_field_iou": 0.6886863252820192, "val_tp": 5677, "val_fp": 5209, "val_fn": 8265, "val_class_acc": 0.9989431037519817, "train_f1": 0.42476044806334073, "train_precision": 0.46742574257425745, "train_recall": 0.3892324181713249, "train_matched_iou": 0.7643292588186672, "train_field_iou": 0.6555757531143529, "train_tp": 4721, "train_fp": 5379, "train_fn": 7408, "train_class_acc": 0.9968227070535903}
+2026-11-10 14:09:22,974 INFO curriculum epoch 11: easiest 94 % of 3000 tiles
+2026-11-10 14:10:12,862 INFO epoch 11 step 4150/5625 loss 31.9203 lr 2.73e-05 2.00s/step
+2026-11-10 14:11:41,756 INFO epoch 11 step 4200/5625 loss 33.4928 lr 2.63e-05 1.85s/step
+2026-11-10 14:13:07,918 INFO epoch 11 step 4250/5625 loss 32.4536 lr 2.54e-05 1.80s/step
+2026-11-10 14:14:31,676 INFO epoch 11 step 4300/5625 loss 33.0647 lr 2.45e-05 1.76s/step
+2026-11-10 14:15:53,785 INFO epoch 11 step 4350/5625 loss 33.0532 lr 2.36e-05 1.74s/step
+2026-11-10 14:17:12,584 INFO epoch 11 step 4400/5625 loss 32.5223 lr 2.27e-05 1.71s/step
+2026-11-10 14:18:28,883 INFO epoch 11 step 4450/5625 loss 33.2199 lr 2.17e-05 1.68s/step
+2026-11-10 14:19:44,349 INFO epoch 11 step 4500/5625 loss 32.3985 lr 2.08e-05 1.66s/step
+2026-11-10 14:22:18,527 INFO EPOCH {"epoch": 11, "step": 4500, "train_loss": 32.82200962320964, "epoch_min": 10.35627585252126, "curriculum_frac": 0.9416666666666667, "val_f1": 0.46051077349191477, "val_precision": 0.5328494674333113, "val_recall": 0.4054654999282743, "val_matched_iou": 0.7779879589846761, "val_field_iou": 0.6990409849597338, "val_tp": 5653, "val_fp": 4956, "val_fn": 8289, "val_class_acc": 0.9987617194410048, "train_f1": 0.43140982122652183, "train_precision": 0.47822596829219344, "train_recall": 0.3929425344216341, "train_matched_iou": 0.7628773702070031, "train_field_iou": 0.6661784088823554, "train_tp": 4766, "train_fp": 5200, "train_fn": 7363, "train_class_acc": 0.9968527066722619}
+2026-11-10 14:22:18,891 INFO curriculum epoch 12: easiest 100 % of 3000 tiles
+2026-11-10 14:23:49,110 INFO epoch 12 step 4550/5625 loss 33.8321 lr 1.99e-05 1.80s/step
+2026-11-10 14:25:09,478 INFO epoch 12 step 4600/5625 loss 33.3848 lr 1.90e-05 1.71s/step
+2026-11-10 14:26:31,181 INFO epoch 12 step 4650/5625 loss 33.3833 lr 1.81e-05 1.68s/step
+2026-11-10 14:27:49,459 INFO epoch 12 step 4700/5625 loss 33.3287 lr 1.71e-05 1.65s/step
+2026-11-10 14:28:58,079 INFO epoch 12 step 4750/5625 loss 33.1848 lr 1.62e-05 1.60s/step
+2026-11-10 14:30:14,365 INFO epoch 12 step 4800/5625 loss 32.8949 lr 1.53e-05 1.58s/step
+2026-11-10 14:31:21,346 INFO epoch 12 step 4850/5625 loss 33.2667 lr 1.44e-05 1.55s/step
+2026-11-10 14:34:07,833 INFO EPOCH {"epoch": 12, "step": 4875, "train_loss": 33.30485680135091, "epoch_min": 9.532360700766246, "curriculum_frac": 0.9999999999999998, "val_f1": 0.4611195907759581, "val_precision": 0.5426740460238858, "val_recall": 0.4008750537942906, "val_matched_iou": 0.7804766050010264, "val_field_iou": 0.6959614499517193, "val_tp": 5589, "val_fp": 4710, "val_fn": 8353, "val_class_acc": 0.9985686169261049, "train_f1": 0.4341028235077715, "train_precision": 0.49079754601226994, "train_recall": 0.3891499711435403, "train_matched_iou": 0.7674257857331257, "train_field_iou": 0.6674471401030256, "train_tp": 4720, "train_fp": 4897, "train_fn": 7409, "train_class_acc": 0.997457627118644}
+2026-11-10 14:34:08,232 INFO curriculum epoch 13: easiest 100 % of 3000 tiles
+2026-11-10 14:34:54,155 INFO epoch 13 step 4900/5625 loss 33.3521 lr 1.35e-05 1.84s/step
+2026-11-10 14:36:08,139 INFO epoch 13 step 4950/5625 loss 32.9978 lr 1.25e-05 1.60s/step
+2026-11-10 14:37:22,248 INFO epoch 13 step 5000/5625 loss 33.7380 lr 1.16e-05 1.55s/step
+2026-11-10 14:38:29,608 INFO epoch 13 step 5050/5625 loss 32.6675 lr 1.07e-05 1.49s/step
+2026-11-10 14:39:40,163 INFO epoch 13 step 5100/5625 loss 33.4673 lr 9.77e-06 1.48s/step
+2026-11-10 14:40:52,735 INFO epoch 13 step 5150/5625 loss 33.2081 lr 8.85e-06 1.47s/step
+2026-11-10 14:42:02,006 INFO epoch 13 step 5200/5625 loss 32.9486 lr 7.93e-06 1.46s/step
+2026-11-10 14:43:05,627 INFO epoch 13 step 5250/5625 loss 33.2545 lr 7.01e-06 1.43s/step
+2026-11-10 14:45:15,250 INFO EPOCH {"epoch": 13, "step": 5250, "train_loss": 33.19436571756999, "epoch_min": 8.95658829609553, "curriculum_frac": 1.0, "val_f1": 0.4619259993392798, "val_precision": 0.5443838816429822, "val_recall": 0.40116195667766463, "val_matched_iou": 0.7805190048825378, "val_field_iou": 0.701969051446935, "val_tp": 5593, "val_fp": 4681, "val_fn": 8349, "val_class_acc": 0.9982120507777579, "train_f1": 0.436118673003276, "train_precision": 0.4951802179379715, "train_recall": 0.38964465331024817, "train_matched_iou": 0.7667600905361827, "train_field_iou": 0.6697402625633208, "train_tp": 4726, "train_fp": 4818, "train_fn": 7403, "train_class_acc": 0.9966144731273805}
+2026-11-10 14:45:15,487 INFO curriculum epoch 14: easiest 100 % of 3000 tiles
+2026-11-10 14:46:35,404 INFO epoch 14 step 5300/5625 loss 33.4295 lr 6.08e-06 1.60s/step
+2026-11-10 14:47:43,797 INFO epoch 14 step 5350/5625 loss 32.7947 lr 5.16e-06 1.48s/step
+2026-11-10 14:48:52,397 INFO epoch 14 step 5400/5625 loss 32.7819 lr 4.24e-06 1.45s/step
+2026-11-10 14:50:05,994 INFO epoch 14 step 5450/5625 loss 32.9344 lr 3.32e-06 1.45s/step
+2026-11-10 14:51:15,762 INFO epoch 14 step 5500/5625 loss 33.4958 lr 2.40e-06 1.44s/step
+2026-11-10 14:52:27,171 INFO epoch 14 step 5550/5625 loss 33.1971 lr 1.48e-06 1.44s/step
+2026-11-10 14:53:36,058 INFO epoch 14 step 5600/5625 loss 33.3773 lr 5.60e-07 1.43s/step
+2026-11-10 14:56:16,302 INFO EPOCH {"epoch": 14, "step": 5625, "train_loss": 33.112320592244465, "epoch_min": 8.83396943807602, "curriculum_frac": 1.0, "val_f1": 0.46249999999999997, "val_precision": 0.5371987094325299, "val_recall": 0.4060393056950222, "val_matched_iou": 0.7772190158009676, "val_field_iou": 0.6953226347273463, "val_tp": 5661, "val_fp": 4877, "val_fn": 8281, "val_class_acc": 0.9984101748807631, "train_f1": 0.4310642552031264, "train_precision": 0.4802065404475043, "train_recall": 0.3910462527825872, "train_matched_iou": 0.7656856070732102, "train_field_iou": 0.6604388190797724, "train_tp": 4743, "train_fp": 5134, "train_fn": 7386, "train_class_acc": 0.9976807927472064}
+2026-11-10 14:56:16,952 INFO new best val_f1 0.4625 at epoch 14
+2026-11-10 14:56:16,952 INFO TRAINING DONE best val_f1 0.4625
+Loading weights:   0%|          | 0/782 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 146/782 [00:00<00:00, 1459.08it/s]Loading weights:  37%|███▋      | 292/782 [00:00<00:00, 807.91it/s] Loading weights:  50%|████▉     | 389/782 [00:00<00:00, 729.58it/s]Loading weights:  60%|██████    | 470/782 [00:00<00:00, 686.54it/s]Loading weights:  69%|██████▉   | 543/782 [00:00<00:00, 655.41it/s]Loading weights:  78%|███████▊  | 611/782 [00:00<00:00, 589.27it/s]Loading weights:  87%|████████▋ | 684/782 [00:01<00:00, 621.70it/s]Loading weights:  96%|█████████▌| 749/782 [00:01<00:00, 577.71it/s]Loading weights: 100%|██████████| 782/782 [00:01<00:00, 661.98it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-small-coco-instance
+Key                    | Status   |                                                                                        
+-----------------------+----------+----------------------------------------------------------------------------------------
+class_predictor.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+class_predictor.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([3, 256])
+criterion.empty_weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 56/223 [00:00<00:00, 444.44it/s]Loading weights:  57%|█████▋    | 127/223 [00:00<00:00, 499.88it/s]Loading weights:  79%|███████▉  | 177/223 [00:00<00:00, 491.33it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 487.22it/s]
+{"f1": 0.4333161084229811, "precision": 0.49168443496801706, "recall": 0.38733518098597464, "matched_iou": 0.7686406464486499, "field_iou": 0.659053719313754, "tp": 4612, "fp": 4768, "fn": 7295, "class_acc": 0.9978317432784042, "ckpt": "output/cur_error/best.pt", "epoch": 14, "split": "test", "mode": "hist_fixed", "target": "own", "subset": null, "n_tiles": 389}
+Loading weights:   0%|          | 0/782 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 112/782 [00:00<00:00, 1119.09it/s]Loading weights:  29%|██▊       | 224/782 [00:00<00:00, 724.80it/s] Loading weights:  39%|███▉      | 305/782 [00:00<00:00, 638.38it/s]Loading weights:  48%|████▊     | 373/782 [00:00<00:00, 612.96it/s]Loading weights:  56%|█████▌    | 437/782 [00:00<00:00, 496.51it/s]Loading weights:  63%|██████▎   | 490/782 [00:00<00:00, 399.15it/s]Loading weights:  80%|███████▉  | 623/782 [00:01<00:00, 601.85it/s]Loading weights:  89%|████████▉ | 696/782 [00:01<00:00, 628.36it/s]Loading weights:  98%|█████████▊| 769/782 [00:01<00:00, 565.53it/s]Loading weights: 100%|██████████| 782/782 [00:01<00:00, 586.67it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-small-coco-instance
+Key                    | Status   |                                                                                        
+-----------------------+----------+----------------------------------------------------------------------------------------
+class_predictor.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+criterion.empty_weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+class_predictor.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([3, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 38/223 [00:00<00:00, 379.95it/s]Loading weights:  45%|████▍     | 100/223 [00:00<00:00, 440.01it/s]Loading weights:  70%|██████▉   | 156/223 [00:00<00:00, 466.93it/s]Loading weights:  91%|█████████ | 203/223 [00:00<00:00, 466.70it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 500.92it/s]
+{"f1": 0.450169624858646, "precision": 0.501808615586978, "recall": 0.4081669044222539, "matched_iou": 0.770145459317053, "field_iou": 0.659053719313754, "tp": 4578, "fp": 4545, "fn": 6638, "ckpt": "output/cur_error/best.pt", "epoch": 14, "split": "test", "mode": "hist_fixed", "target": "fields", "subset": null, "n_tiles": 389}
+no *_mask.png in /rcp-scratch/students/gheliot/swiss-fields/data/hist1946_gt yet, nothing to evaluate
+Loading weights:   0%|          | 0/782 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 104/782 [00:00<00:00, 1017.14it/s]Loading weights:  26%|██▋       | 206/782 [00:00<00:00, 825.21it/s] Loading weights:  38%|███▊      | 299/782 [00:00<00:00, 834.55it/s]Loading weights:  54%|█████▎    | 420/782 [00:00<00:00, 966.83it/s]Loading weights:  67%|██████▋   | 526/782 [00:00<00:00, 919.73it/s]Loading weights:  79%|███████▉  | 620/782 [00:00<00:00, 821.43it/s]Loading weights:  91%|█████████▏| 714/782 [00:00<00:00, 854.54it/s]Loading weights: 100%|██████████| 782/782 [00:00<00:00, 841.70it/s]
+[transformers] [1mMask2FormerForUniversalSegmentation LOAD REPORT[0m from: facebook/mask2former-swin-small-coco-instance
+Key                    | Status   |                                                                                        
+-----------------------+----------+----------------------------------------------------------------------------------------
+criterion.empty_weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+class_predictor.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81]) vs model:torch.Size([3])          
+class_predictor.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([81, 256]) vs model:torch.Size([3, 256])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 52/223 [00:00<00:00, 519.40it/s]Loading weights:  68%|██████▊   | 152/223 [00:00<00:00, 784.89it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 758.85it/s]
+wrote 15 tiles to output/cur_error/segmented_1946
+Tue Nov 10 03:03:30 PM CET 2026 RUN_TRAIN_DONE

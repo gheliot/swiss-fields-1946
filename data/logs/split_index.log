@@ -1,0 +1,12 @@
+2026-10-26 14:06:02,614 INFO split over all sampled tiles: {'train': 3121, 'test': 414, 'val': 397, 'buffer': 68}
+2026-10-26 14:06:05,302 WARNING only 15 built train tiles, subset train_500 is incomplete
+2026-10-26 14:06:05,304 WARNING only 15 built train tiles, subset train_1500 is incomplete
+2026-10-26 14:06:05,307 WARNING only 15 built train tiles, subset train_3000 is incomplete
+2026-10-26 14:06:06,364 INFO wrote /rcp-scratch/students/gheliot/swiss-fields/data/summary.md
+2026-10-26 14:24:27,431 INFO split over all sampled tiles: {'train': 3145, 'val': 415, 'test': 389, 'buffer': 51}
+2026-10-26 14:24:30,199 WARNING only 18 built train tiles, subset train_500 is incomplete
+2026-10-26 14:24:30,203 WARNING only 18 built train tiles, subset train_1500 is incomplete
+2026-10-26 14:24:30,206 WARNING only 18 built train tiles, subset train_3000 is incomplete
+2026-10-26 14:24:30,966 INFO wrote /rcp-scratch/students/gheliot/swiss-fields/data/summary.md
+2026-10-26 15:40:39,916 INFO split over all sampled tiles: {'train': 3145, 'val': 415, 'test': 389, 'buffer': 51}
+2026-10-26 15:41:21,747 INFO wrote /rcp-scratch/students/gheliot/swiss-fields/data/summary.md

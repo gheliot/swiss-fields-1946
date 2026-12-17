@@ -1,0 +1,46 @@
+{
+  "output_dir": "output/gray",
+  "backbone_name": "facebook/dinov2-base",
+  "mask2former_base": "facebook/mask2former-swin-small-coco-instance",
+  "expected_channels": [
+    96,
+    192,
+    384,
+    768
+  ],
+  "train_subset": "train_3000",
+  "train_mode": "gray_aug",
+  "val_mode": "gray",
+  "val_limit": null,
+  "train_probe": 400,
+  "class_scheme": "field_hedge",
+  "curriculum": "none",
+  "curriculum_f0": 0.3,
+  "curriculum_full_epoch": 12,
+  "curriculum_score": "difficulty",
+  "image_size": 518,
+  "epochs": 30,
+  "batch_size": 8,
+  "lr": 0.0001,
+  "weight_decay": 0.05,
+  "warmup_steps": 200,
+  "num_workers": 16,
+  "eval_every": 1,
+  "seed": 0,
+  "max_steps": null,
+  "classes": {
+    "scheme": "field_hedge",
+    "names": [
+      "field",
+      "hedge"
+    ],
+    "coarse": [
+      0,
+      1
+    ],
+    "field_like": [
+      0
+    ],
+    "suffix": ""
+  }
+}
